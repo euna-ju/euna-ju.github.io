@@ -2714,13 +2714,9 @@ function dosesOf(p){
 }
 
 function renderCats(){
-  var nProd = {}, nDose = {};
-  PRODUCTS.forEach(function(p){ nProd[p.cat] = (nProd[p.cat] || 0) + 1; });
-  DRUGS.forEach(function(d){ nDose[d.cat] = (nDose[d.cat] || 0) + 1; });
   var sel = $('catSelect');
   sel.innerHTML = '<option value="">계열을 선택하세요</option>' + CAT_ORDER.map(function(k){
-    var c = CATS[k];
-    return '<option value="' + k + '">' + esc(c.num + '. ' + c.name + ' · ' + nProd[k] + '가지 약 / ' + nDose[k] + '개 용량') + '</option>';
+    return '<option value="' + k + '">' + esc(CATS[k].name) + '</option>';
   }).join('');
   sel.value = D.cat || '';
 }
@@ -2735,7 +2731,7 @@ function renderProdSelect(){
     return;
   }
   if (D.prodKey && !prods.some(function(p){ return p.key === D.prodKey; })) D.prodKey = null;
-  sel.innerHTML = '<option value="">약물을 선택하세요 (' + prods.length + '가지)</option>' + prods.map(function(p){
+  sel.innerHTML = '<option value="">약물을 선택하세요</option>' + prods.map(function(p){
     return '<option value="' + esc(p.key) + '">' + esc(p.name) + '</option>';
   }).join('');
   sel.value = D.prodKey || '';
