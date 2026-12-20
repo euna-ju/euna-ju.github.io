@@ -243,7 +243,7 @@ body.pat-mode{background:linear-gradient(180deg,#E6F0FE 0%,#F2F8FF 34%,#F8FBFF 1
     <section class="qr-card" id="qrCard" aria-labelledby="h-qr">
       <div class="qr-head"><h2 id="h-qr"><span class="qnum">3</span>환자용 QR 코드</h2></div>
       <div class="qr-box" id="qrBox">
-        <div class="qr-empty" id="qrEmpty">약을 추가하면<br><b>QR 코드가 바로</b><br>생성됩니다</div>
+        <div class="qr-empty" id="qrEmpty">약을 선택하면<br><b>QR 코드가 바로</b><br>생성됩니다</div>
         <canvas id="qrCanvas" hidden aria-label="환자용 QR 코드"></canvas>
       </div>
       <button type="button" id="previewBtn" class="btn-preview" disabled>환자 화면 미리보기 ↗</button>
@@ -2690,6 +2690,13 @@ function parseQuery(search){
 var D = { cat: null, prodKey: null, code: null, days: 1, list: [], active: null, date: '' };
 var toastTimer = null;
 
+/* 공식 추가된 약 목록(D.list)이 있으면 그것을, 아직 없으면 드롭박스에서 고른 약·용량·일수를 즉시 후보로 사용 */
+function effectiveList(){
+  if (D.list.length) return D.list;
+  if (D.code != null && D.days >= 1) return [{ code: D.code, days: D.days }];
+  return [];
+}
+
 function toast(msg){
   var t = $('toast');
   if (!t) return;
@@ -2852,9 +2859,10 @@ function renderDate(){
     line.innerHTML = '아직 시술일을 정하지 않았습니다.';
   } else {
     var html = '검사·시술일: <b>' + fmtFull(D.date) + '</b>';
-    if (D.list.length){
+    var curList = effectiveList();
+    if (curList.length){
       var pd = parseISO(D.date);
-      html += '<br>' + D.list.map(function(it){
+      html += '<br>' + curList.map(function(it){
         var d = BY_CODE[it.code];
         var st = addDays(pd, -it.days), last = addDays(pd, -it.days - 1);
         return '<span style="white-space:nowrap">' + esc(d.name) + ' → <b>' + fmtMD(st, D.date) + '부터 중단</b>(마지막 복용 ' + fmtMD(last, D.date) + ')</span>';
@@ -2890,7 +2898,8 @@ function renderList(){
 
 function renderQR(){
   var canvas = $('qrCanvas'), empty = $('qrEmpty'), box = $('qrBox'), btn = $('previewBtn');
-  var url = D.list.length ? buildQR(D.list, D.date) : '';
+  var list = effectiveList();
+  var url = list.length ? buildQR(list, D.date) : '';
   box.setAttribute('data-url', url);
   if (!url){
     canvas.hidden = true;
@@ -2997,9 +3006,22 @@ function initDoctor(){
     toast('초기화했습니다. 다음 환자를 시작하세요.');
   });
   $('previewBtn').addEventListener('click', function(){
-    if (!D.list.length) return;
+    var list = effectiveList();
+    if (!list.length) return;
     var base = location.href.split('#')[0].split('?')[0];
-    window.open(base + '?' + buildQuery(D.list, D.date), '_blank', 'noopener');
+    var targetUrl = base + '?' + buildQuery(list, D.date);
+    /* 모바일·좁은 화면(또는 인앱 브라우저)은 같은 창에서 바로 이동 */
+    if (window.innerWidth <= 900){ location.href = targetUrl; return; }
+    /* 'noopener'를 옵션으로 넘기면 Chromium은 성공해도 항상 null을 반환하므로,
+       먼저 새 탭을 열어 반환값으로 차단 여부를 판단한 뒤 opener를 끊는다. */
+    var win = null;
+    try { win = window.open(targetUrl, '_blank'); } catch (e){ win = null; }
+    if (win){
+      try { win.opener = null; } catch (e){}
+    } else {
+      /* 팝업이 차단되면 같은 창에서 이동 (환자 화면 하단에 의료진 화면으로 돌아가기 링크 있음) */
+      location.href = targetUrl;
+    }
   });
   renderAll();
 }
