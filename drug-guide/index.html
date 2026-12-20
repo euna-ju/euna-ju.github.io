@@ -234,6 +234,29 @@ button,input{font-family:inherit}
 .p-light-cap{margin-top:12px;color:#fff;font-size:18px;font-weight:700;text-align:center}
 .p-light-close{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:22px;font-weight:800;cursor:pointer}
 
+/* save-as-photo button + preview modal (patient mode) */
+.p-save{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;border:0;border-radius:20px;background:linear-gradient(135deg,#E64980 0%,#B5179E 100%);color:#fff;font:inherit;font-size:24px;font-weight:800;letter-spacing:-.01em;padding:17px 16px;min-height:70px;cursor:pointer;box-shadow:0 8px 22px rgba(230,73,128,.32)}
+.p-save:hover{filter:brightness(1.04)}
+.p-save:active{transform:scale(.99)}
+.p-save:disabled{opacity:.7;cursor:wait}
+.p-save-note{margin:8px 0 0;font-size:18px;color:#6C7E90;text-align:center;font-weight:600;line-height:1.45;word-break:keep-all}
+.p-modal{position:fixed;inset:0;z-index:120;background:rgba(10,22,34,.9);display:flex;align-items:center;justify-content:center;padding:12px;overflow-y:auto}
+.p-modal-box{width:100%;max-width:560px;max-height:96vh;overflow-y:auto;background:#fff;border-radius:24px;padding:16px 14px 14px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.p-modal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.p-modal-head h2{margin:0;font-size:22px;font-weight:800;color:#15324F}
+.p-modal-x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#EEF3F8;color:#324A60;font-size:20px;font-weight:800;cursor:pointer}
+.p-modal-msg{margin:4px 0 10px;font-size:19px;line-height:1.5;color:#28425C;font-weight:700}
+.p-modal-msg b{color:#A61E4D}
+.p-modal-img{border:2px solid #E1EAF2;border-radius:16px;overflow:auto;background:#F4F8FC;max-height:50vh;-webkit-overflow-scrolling:touch}
+.p-modal-img img{display:block;width:100%;height:auto;-webkit-touch-callout:default}
+.p-modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.p-modal-actions a,.p-modal-actions button{flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;font:inherit;font-size:19px;font-weight:800;text-decoration:none;cursor:pointer;padding:10px 12px;border:0}
+#p-saveDownload{background:#15324F;color:#fff}
+#p-shareBtn{background:#E64980;color:#fff}
+#p-saveClose2{background:#EEF3F8;color:#324A60;flex:0 1 110px}
+.p-modal-tip{margin:10px 0 0;font-size:17.5px;line-height:1.5;color:#5E7186;font-weight:600;word-break:keep-all}
+.p-modal-tip b{color:#A61E4D}
+
 @media (max-width:430px){
   .p-stop-main{font-size:27px}
   .bp-stop{font-size:20px}
@@ -327,6 +350,8 @@ button,input{font-family:inherit}
         <input type="date" id="p-date">
         <div class="p-datenote" id="p-dateNote">날짜를 선택하면 모든 약의 중단 시작일이 자동으로 계산됩니다.</div>
       </div>
+      <button type="button" class="p-save" id="p-save">📸 사진으로 저장하기</button>
+      <div class="p-save-note">이 안내를 사진(갤러리)으로 저장해 두면 나중에 다시 보기 편해요.</div>
       <div class="p-banner" id="p-banner" aria-live="polite"></div>
     </header>
     <main id="p-cards" class="p-cards"></main>
@@ -344,6 +369,22 @@ button,input{font-family:inherit}
     <footer class="p-foot">
       <a id="p-back" href="./">의료진 화면으로 돌아가기</a>
     </footer>
+  </div>
+  <div class="p-modal" id="p-saveModal" hidden role="dialog" aria-modal="true" aria-labelledby="p-saveModalTitle">
+    <div class="p-modal-box">
+      <div class="p-modal-head">
+        <h2 id="p-saveModalTitle">📸 사진이 만들어졌어요</h2>
+        <button type="button" class="p-modal-x" id="p-saveClose" aria-label="닫기">✕</button>
+      </div>
+      <p class="p-modal-msg" id="p-saveMsg">이미지가 생성되었습니다.<br>아이폰은 아래 이미지를 <b>길게 눌러 '사진 앱에 저장'</b>하세요.</p>
+      <div class="p-modal-img"><img id="p-saveImg" alt="저장용 안내 이미지"></div>
+      <div class="p-modal-actions">
+        <a id="p-saveDownload" href="#" download="순환기내과_중단약물_안내.png">⬇️ 다시 다운로드</a>
+        <button type="button" id="p-shareBtn" hidden>📤 공유하기</button>
+        <button type="button" id="p-saveClose2">닫기</button>
+      </div>
+      <p class="p-modal-tip">안드로이드는 자동으로 <b>다운로드(갤러리)</b>에 저장됩니다. 저장이 안 된 경우 위 <b>⬇️ 다시 다운로드</b>를 누르거나, 이미지를 길게 눌러 저장해 주세요.</p>
+    </div>
   </div>
   <div class="p-light" id="p-light" hidden>
     <button type="button" class="p-light-close" id="p-light-close" aria-label="사진 닫기">✕</button>
@@ -3051,6 +3092,281 @@ function buildDetail(d){
   return h;
 }
 
+/* ---------- patient: save the guide as a PNG photo (pure canvas) ---------- */
+var SAVE_FILENAME = '순환기내과_중단약물_안내.png';
+var P = { items: null, iso: '' };
+var IMG_CACHE = {};
+
+function loadImg(src){
+  if (IMG_CACHE[src]) return IMG_CACHE[src];
+  IMG_CACHE[src] = new Promise(function(resolve, reject){
+    var im = new Image();
+    im.onload = function(){ resolve(im); };
+    im.onerror = function(){ reject(new Error('image load failed')); };
+    im.src = src;
+  });
+  return IMG_CACHE[src];
+}
+
+function cRRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function'){ ctx.roundRect(x, y, w, h, r); return; }
+  var rr = Math.min(r, w / 2, h / 2);
+  ctx.moveTo(x + rr, y);
+  ctx.lineTo(x + w - rr, y); ctx.arcTo(x + w, y, x + w, y + rr, rr);
+  ctx.lineTo(x + w, y + h - rr); ctx.arcTo(x + w, y + h, x + w - rr, y + h, rr);
+  ctx.lineTo(x + rr, y + h); ctx.arcTo(x, y + h, x, y + h - rr, rr);
+  ctx.lineTo(x, y + rr); ctx.arcTo(x, y, x + rr, y, rr);
+  ctx.closePath();
+}
+
+function paintGuide(ctx, iso, items, imgs){
+  var W = 1080, PAD = 48, CW = W - PAD * 2;
+  var FONT = "'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',sans-serif";
+  var INK = '#15324F', PINK = '#C2255C', PINK_D = '#A61E4D', MUTED = '#5E7186';
+  var pd = iso ? parseISO(iso) : null;
+  var y = 54;
+  ctx.textBaseline = 'top';
+  ctx.textAlign = 'left';
+
+  function font(weight, size){ ctx.font = weight + ' ' + size + 'px ' + FONT; }
+  function wrap(text, maxW, weight, size){
+    font(weight, size);
+    var lines = [], cur = '';
+    var s = String(text == null ? '' : text);
+    for (var i = 0; i < s.length; i++){
+      var ch = s.charAt(i);
+      if (ch === '\n'){ lines.push(cur); cur = ''; continue; }
+      var test = cur + ch;
+      if (cur.length && ctx.measureText(test).width > maxW){ lines.push(cur); cur = ch; }
+      else cur = test;
+    }
+    if (cur.length || !lines.length) lines.push(cur);
+    return lines;
+  }
+  function text(str, x, yy, weight, size, color, align){
+    font(weight, size); ctx.fillStyle = color;
+    ctx.textAlign = align || 'left';
+    ctx.fillText(str, x, yy);
+    ctx.textAlign = 'left';
+  }
+  function linesBlock(arr, x, yy, weight, size, color, lh, align){
+    font(weight, size); ctx.fillStyle = color;
+    for (var i = 0; i < arr.length; i++){ ctx.textAlign = align || 'left'; ctx.fillText(arr[i], x, yy + i * lh); }
+    ctx.textAlign = 'left';
+    return yy + arr.length * lh;
+  }
+
+  /* header */
+  font('800', 28);
+  var pillTxt = '환자 안내';
+  var pw = ctx.measureText(pillTxt).width + 44;
+  ctx.fillStyle = '#E64980';
+  cRRect(ctx, PAD, y, pw, 50, 25); ctx.fill();
+  text(pillTxt, PAD + 22, y + 8, '800', 28, '#FFFFFF');
+  text('순환기내과 · 검사·시술 전 복용 중단', PAD + pw + 16, y + 9, '700', 28, '#7A4A60');
+  y += 50 + 26;
+
+  font('800', 64);
+  var t1 = '검사·시술 전 ', t2 = '복용 중단 안내';
+  ctx.fillStyle = INK; ctx.fillText(t1, PAD, y);
+  var tw = ctx.measureText(t1).width;
+  ctx.fillStyle = PINK; ctx.fillText(t2, PAD + tw, y);
+  ctx.textAlign = 'left';
+  y += 64 + 30;
+
+  var lead = wrap('담당 의료진이 정해 드린 중단 기간입니다. 사진으로 내가 먹는 약이 맞는지 꼭 확인해 주세요.', CW, '600', 31);
+  y = linesBlock(lead, PAD, y, '600', 31, '#2C4257', 46) + 24;
+
+  /* procedure date box */
+  var dateVal = pd ? fmtFull(iso) : '아직 정하지 않음';
+  var dateSub = pd ? '환자 화면에서 날짜를 바꾸면 중단 시작일도 함께 바뀝니다.' : '환자 화면에서 날짜를 선택하면 중단 시작일이 계산됩니다.';
+  ctx.fillStyle = '#FFFFFF';
+  cRRect(ctx, PAD, y, CW, 164, 26); ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = '#DCE6F0';
+  cRRect(ctx, PAD, y, CW, 164, 26); ctx.stroke();
+  text('검사·시술 날짜', PAD + 32, y + 20, '700', 28, MUTED);
+  text(dateVal, PAD + 32, y + 58, '800', 48, pd ? INK : '#7A8B9C');
+  text(dateSub, PAD + 32, y + 122, '600', 25, MUTED);
+  y += 164 + 26;
+
+  /* summary banner (navy) */
+  var bPad = 30, bX = PAD, bW = CW;
+  var bRowW = bW - 32, bTextX = bX + 48, bRowMaxW = bW - 96;
+  var bNote = (pd && pd.getTime() < todayUTC().getTime()) ? '※ 선택한 날짜가 오늘보다 이전입니다. 날짜를 확인해 주세요.' : '';
+  var bRows = items.map(function(it){
+    var days = it.days, stopTxt, subTxt;
+    if (pd){
+      var st = addDays(pd, -days), last = addDays(pd, -days - 1);
+      stopTxt = fmtMD(st, iso) + '부터 드시지 마세요';
+      subTxt = '(시술 전날까지 ' + days + '일간 복용 중단 · 마지막 복용: ' + fmtMD(last, iso) + ')';
+    } else {
+      stopTxt = '시술 ' + days + '일 전부터 드시지 마세요';
+      subTxt = '날짜를 선택하면 정확한 시작일이 표시됩니다.';
+    }
+    var stopLines = wrap(stopTxt, bRowMaxW, '800', 44);
+    var subLines = wrap(subTxt, bRowMaxW, '600', 30);
+    return { name: it.d.name, stopLines: stopLines, subLines: subLines,
+      h: 18 + 40 + 8 + stopLines.length * 56 + 4 + subLines.length * 40 + 18 };
+  });
+  var bH = bPad + 52 + (bNote ? 40 : 0) + 10 + bRows.reduce(function(a, r){ return a + r.h + 14; }, 0) + bPad - 14;
+  ctx.fillStyle = '#15324F';
+  cRRect(ctx, bX, y, bW, bH, 32); ctx.fill();
+  var by = y + bPad;
+  if (pd){
+    font('800', 40); ctx.fillStyle = '#FFFFFF';
+    var bTitle = '검사·시술일  ';
+    ctx.fillText(bTitle, bX + bPad, by);
+    var bw = ctx.measureText(bTitle).width;
+    ctx.fillStyle = '#FFD43B'; ctx.fillText(fmtFull(iso), bX + bPad + bw, by);
+    ctx.textAlign = 'left';
+    by += 52;
+  } else {
+    text('검사·시술 날짜를 선택해 주세요', bX + bPad, by, '800', 40, '#FFFFFF');
+    by += 52;
+  }
+  if (bNote){ text(bNote, bX + bPad, by, '700', 28, '#FFD43B'); by += 40; }
+  by += 10;
+  bRows.forEach(function(r){
+    ctx.fillStyle = '#1F4160';
+    cRRect(ctx, bX + 16, by, bRowW, r.h, 22); ctx.fill();
+    var ry = by + 18;
+    text(r.name, bTextX, ry, '800', 32, '#FFD9E7'); ry += 40;
+    ry = linesBlock(r.stopLines, bTextX, ry, '800', 44, '#FFFFFF', 56) + 4;
+    linesBlock(r.subLines, bTextX, ry, '600', 30, '#D2E2F0', 40);
+    by += r.h + 14;
+  });
+  y += bH + 24;
+
+  /* drug cards */
+  items.forEach(function(it, idx){
+    var d = it.d, days = it.days;
+    var cardX = PAD, cardW = CW, pad = 42, innerW = cardW - pad * 2;
+    var ingLines = wrap(d.ing + (d.maker ? ' · ' + d.maker : ''), innerW, '700', 31);
+    var shapeTxt = (d.shape || '') + (d.mark ? ' · 식별표기 ' + d.mark : '') + (d.size ? ' · 크기 ' + d.size + 'mm' : '');
+    var shapeLines = wrap(shapeTxt, innerW, '600', 27);
+    var kicker = '중단 기간 · 시술 ' + days + '일 전부터';
+    var stopLines, subLines;
+    if (pd){
+      var st2 = addDays(pd, -days), last2 = addDays(pd, -days - 1);
+      stopLines = wrap(fmtMD(st2, iso) + '부터 드시지 마세요', innerW - 64, '800', 60);
+      subLines = wrap('(시술 전날까지 ' + days + '일간 복용 중단 · 마지막 복용: ' + fmtMD(last2, iso) + ')', innerW - 64, '700', 31);
+    } else {
+      stopLines = ['검사·시술 날짜를', '먼저 선택해 주세요'];
+      subLines = wrap('날짜를 선택하면 ' + days + '일 전 중단 시작일이 자동으로 계산됩니다.', innerW - 64, '700', 31);
+    }
+    var photoW = 560, photoH = 306;
+    var stopBoxH = 28 + 44 + 8 + stopLines.length * 76 + 8 + subLines.length * 44 + 28;
+    var cardH = 40 + 48 + 14 + 62 + 10 + ingLines.length * 44 + 6 + shapeLines.length * 38 + 20 + photoH + 20 + stopBoxH + 40;
+
+    ctx.fillStyle = '#FFFFFF';
+    cRRect(ctx, cardX, y, cardW, cardH, 36); ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = '#DCE6F0';
+    cRRect(ctx, cardX, y, cardW, cardH, 36); ctx.stroke();
+
+    var ix = cardX + pad, iy = y + 40;
+    font('800', 29);
+    var chipTxt = CATS[d.cat].name;
+    var chipW = ctx.measureText(chipTxt).width + 40;
+    var chipBg = d.cat === 'anticoagulant' ? '#FFE3EE' : (d.cat === 'antiplatelet' ? '#DCEBFC' : '#D5F3E7');
+    var chipFg = d.cat === 'anticoagulant' ? '#A61E4D' : (d.cat === 'antiplatelet' ? '#15528C' : '#087454');
+    ctx.fillStyle = chipBg;
+    cRRect(ctx, ix, iy, chipW, 48, 24); ctx.fill();
+    text(chipTxt, ix + 20, iy + 8, '800', 29, chipFg);
+    text((idx + 1) + ' / ' + items.length, cardX + cardW - pad, iy + 8, '800', 29, '#7A8B9C', 'right');
+    iy += 48 + 14;
+
+    font('800', 56);
+    ctx.fillStyle = INK; ctx.fillText(d.base, ix, iy);
+    var nw = ctx.measureText(d.base).width;
+    ctx.fillStyle = PINK; ctx.fillText(' ' + d.strength, ix + nw, iy);
+    ctx.textAlign = 'left';
+    iy += 56 + 12;
+    iy = linesBlock(ingLines, ix, iy, '700', 31, '#28425C', 44) + 6;
+    iy = linesBlock(shapeLines, ix, iy, '600', 27, '#4A5D70', 38) + 20;
+
+    var px = cardX + (cardW - photoW) / 2;
+    ctx.save();
+    cRRect(ctx, px, iy, photoW, photoH, 26); ctx.clip();
+    ctx.fillStyle = '#F4F8FC'; ctx.fillRect(px, iy, photoW, photoH);
+    var im = imgs ? imgs[d.code] : null;
+    if (im){ try { ctx.drawImage(im, px, iy, photoW, photoH); } catch (e) {} }
+    ctx.restore();
+    ctx.lineWidth = 3; ctx.strokeStyle = '#E1EAF2';
+    cRRect(ctx, px, iy, photoW, photoH, 26); ctx.stroke();
+    iy += photoH + 20;
+
+    ctx.fillStyle = pd ? PINK : '#FFF1F6';
+    cRRect(ctx, ix, iy, innerW, stopBoxH, 28); ctx.fill();
+    if (!pd){
+      ctx.lineWidth = 3; ctx.strokeStyle = '#F3B3C8';
+      cRRect(ctx, ix, iy, innerW, stopBoxH, 28); ctx.stroke();
+    }
+    var sx = ix + 32, sy = iy + 28;
+    text(kicker, sx, sy, '800', 34, pd ? '#FFE0EC' : PINK_D); sy += 44 + 8;
+    sy = linesBlock(stopLines, sx, sy, '800', 60, pd ? '#FFFFFF' : '#324A60', 76) + 8;
+    linesBlock(subLines, sx, sy, '700', 31, pd ? '#FFE9F2' : '#324A60', 44);
+
+    y += cardH + 22;
+  });
+
+  /* safety box */
+  var sPad = 40, sX = PAD, sW = CW;
+  var bullets = [
+    '의료진 말씀 없이 약을 임의로 중단하거나 다시 복용하지 마세요.',
+    '감기약·진통제·영양제 등 다른 약을 새로 먹을 때는 이 안내를 의사·약사에게 보여 주세요.',
+    '출혈(코피·멍·검은 변 등)이 있거나 가슴 통증·호흡곤란이 있으면 즉시 병원이나 119에 연락하세요.',
+    '다시 복용하는 날짜가 궁금하면 담당 의료진에게 꼭 확인하세요.'
+  ];
+  var bLines = bullets.map(function(t){ return wrap(t, sW - sPad * 2 - 34, '600', 31); });
+  var sH = sPad + 56 + 18 + bLines.reduce(function(a, ls){ return a + ls.length * 46 + 20; }, 0) + sPad;
+  ctx.fillStyle = '#16324A';
+  cRRect(ctx, sX, y, sW, sH, 36); ctx.fill();
+  var yy = y + sPad;
+  text('꼭 지켜 주세요', sX + sPad, yy, '800', 46, '#FFFFFF'); yy += 56 + 18;
+  bLines.forEach(function(ls){
+    text('•', sX + sPad, yy, '800', 31, '#FFD43B');
+    yy = linesBlock(ls, sX + sPad + 34, yy, '600', 31, '#FFFFFF', 46) + 20;
+  });
+  y += sH + 22;
+
+  var srcLines = wrap('이미지는 약학정보원(health.kr) 허가사항과 낱알 사진을 참고해 담당 의료진이 환자별로 만든 것입니다. 중단 기간은 시술 종류·출혈 위험·신장 기능에 따라 달라질 수 있으며, 담당 의료진의 지시가 우선합니다.', CW, '600', 26);
+  y = linesBlock(srcLines, PAD, y, '600', 26, '#5E7186', 38) + 18;
+  text('euna-ju.github.io/drug-guide · ' + isoOf(todayUTC()), W / 2, y, '700', 26, '#7A8B9C', 'center');
+  y += 26 + 44;
+  return y;
+}
+
+function buildGuideCanvas(iso, items){
+  return Promise.all(items.map(function(it){ return loadImg(it.d.img).then(function(im){ return im; }).catch(function(){ return null; }); })).then(function(arr){
+    var imgs = {};
+    items.forEach(function(it, i){ imgs[it.d.code] = arr[i]; });
+    var scratch = document.createElement('canvas');
+    scratch.width = 1080; scratch.height = 40;
+    var sctx = scratch.getContext('2d');
+    var H = Math.ceil(paintGuide(sctx, iso, items, imgs));
+    var cv = document.createElement('canvas');
+    cv.width = 1080; cv.height = H;
+    var ctx = cv.getContext('2d');
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#FFF5FA'); g.addColorStop(0.35, '#F4F9FF'); g.addColorStop(1, '#F2FBF8');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 1080, H);
+    paintGuide(ctx, iso, items, imgs);
+    return cv;
+  });
+}
+
+function dataUrlToBlob(dataUrl){
+  try {
+    var parts = dataUrl.split(',');
+    var bin = atob(parts[1]);
+    var arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], {type: 'image/png'});
+  } catch (e){ return null; }
+}
+
 function initPatient(parsed){
   document.body.classList.add('pat-mode');
   $('docApp').hidden = true;
@@ -3058,6 +3374,8 @@ function initPatient(parsed){
 
   var items = parsed.items.map(function(it){ return { code: it.code, days: it.days, d: BY_CODE[it.code] }; }).filter(function(x){ return !!x.d; });
   var pdate = parsed.date || '';
+  P.items = items;
+  P.iso = pdate;
   var dateInput = $('p-date');
   dateInput.value = pdate;
   $('p-back').href = location.href.split('#')[0].split('?')[0] || './';
@@ -3162,8 +3480,80 @@ function initPatient(parsed){
 
   dateInput.addEventListener('change', function(){
     pdate = parseISO(this.value) ? this.value : '';
+    P.iso = pdate;
     applyPatient(pdate);
   });
+
+  /* ---------- save the guide as a photo (PNG) ---------- */
+  var saveBtn = $('p-save');
+  var saveModal = $('p-saveModal');
+  function closeSaveModal(){
+    saveModal.hidden = true;
+    document.body.style.overflow = '';
+  }
+  $('p-saveClose').addEventListener('click', closeSaveModal);
+  $('p-saveClose2').addEventListener('click', closeSaveModal);
+  saveModal.addEventListener('click', function(e){ if (e.target === saveModal) closeSaveModal(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !saveModal.hidden) closeSaveModal();
+  });
+  saveBtn.addEventListener('click', function(){
+    if (saveBtn.disabled || !items.length) return;
+    var orig = saveBtn.textContent;
+    saveBtn.disabled = true;
+    saveBtn.textContent = '이미지를 만드는 중…';
+    buildGuideCanvas(pdate, items).then(function(cv){
+      var dataUrl = cv.toDataURL('image/png');
+      var blob = dataUrlToBlob(dataUrl);
+      /* 1) immediate download (Android gallery / Downloads) */
+      try {
+        var dlUrl = dataUrl;
+        if (blob && window.URL && URL.createObjectURL){
+          try { dlUrl = URL.createObjectURL(blob); } catch (e0) { dlUrl = dataUrl; }
+        }
+        var a = document.createElement('a');
+        a.href = dlUrl;
+        a.download = SAVE_FILENAME;
+        a.rel = 'noopener';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function(){ if (a.parentNode) a.parentNode.removeChild(a); }, 800);
+        if (dlUrl !== dataUrl){
+          setTimeout(function(){ try { URL.revokeObjectURL(dlUrl); } catch (e1) {} }, 60000);
+        }
+      } catch (e) {}
+      /* 2) preview modal + download link + share fallback (iOS) */
+      $('p-saveImg').src = dataUrl;
+      var dl = $('p-saveDownload');
+      dl.href = dataUrl;
+      dl.download = SAVE_FILENAME;
+      var shareBtn = $('p-shareBtn');
+      shareBtn.hidden = true;
+      shareBtn.onclick = null;
+      try {
+        if (blob && navigator.share){
+          var file = new File([blob], SAVE_FILENAME, {type: 'image/png'});
+          if (navigator.canShare && navigator.canShare({files: [file]})){
+            shareBtn.hidden = false;
+            shareBtn.onclick = function(){
+              navigator.share({ files: [file], title: '검사·시술 전 복용 중단 안내', text: '담당 의료진이 정한 중단 기간 안내입니다.' }).catch(function(){});
+            };
+          }
+        }
+      } catch (e) {}
+      saveModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      $('p-saveClose').focus();
+      saveBtn.disabled = false;
+      saveBtn.textContent = orig;
+    }).catch(function(){
+      saveBtn.disabled = false;
+      saveBtn.textContent = orig;
+      toast('이미지를 만들지 못했습니다. 화면을 캡처해 주세요.');
+    });
+  });
+
   applyPatient(pdate);
 }
 
