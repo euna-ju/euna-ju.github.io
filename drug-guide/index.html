@@ -21,18 +21,30 @@ button,input{font-family:inherit}
 #resetAll:hover{background:#1E4368}
 #resetAll:active{transform:scale(.98)}
 
-.doc-main{max-width:1280px;margin:0 auto;padding:12px clamp(12px,2vw,22px) 20px;display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,27vw,336px);gap:14px;align-items:start}
-.doc-side{display:flex;flex-direction:column;gap:12px}
-@media (max-width:900px){.doc-main{grid-template-columns:minmax(0,1fr)}}
+.doc-main{max-width:1280px;margin:0 auto;padding:12px clamp(12px,2vw,22px) 20px;display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,27vw,336px);grid-template-areas:"step1 side" "step2 side";gap:14px;align-items:start}
+#step1{grid-area:step1}
+#step2{grid-area:step2}
+.doc-side{grid-area:side;display:flex;flex-direction:column;gap:12px;min-width:0}
+.doc-main .step{margin-bottom:0}
+/* 3:4 세로 태블릿(768x1024): 1번 카드 전체 폭 상단, 아래 2 검사·시술일 + 3 QR 코드 2열 */
+@media (max-width:900px){
+  .doc-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"step1 step1" "step2 side";gap:12px}
+  #step2{align-self:stretch;display:flex;flex-direction:column}
+  #step2 .date-line{padding-top:8px}
+}
+/* 좁은 모바일: 1열 세로 배치 */
+@media (max-width:640px){
+  .doc-main{grid-template-columns:minmax(0,1fr);grid-template-areas:"step1" "step2" "side"}
+}
 
 .step{background:#fff;border:1px solid #E3ECF4;border-radius:20px;padding:13px 15px 14px;margin-bottom:11px;box-shadow:0 4px 16px rgba(20,50,79,.05);scroll-margin-top:72px}
-.step.flash,.qr-card.flash,.sel-card.flash{animation:flash .9s ease}
+.step.flash,.qr-card.flash{animation:flash .9s ease}
 @keyframes flash{0%{box-shadow:0 0 0 4px #9FBCEC}100%{box-shadow:0 4px 16px rgba(20,50,79,.05)}}
 .step-h{display:flex;align-items:center;gap:9px;margin-bottom:9px;flex-wrap:wrap}
 .step-h .num{width:28px;height:28px;border-radius:50%;background:#15324F;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
 .step-h h2{margin:0;font-size:18px;letter-spacing:-.01em;font-weight:800}
 
-.pick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.pick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px}
 .field{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:12.5px;font-weight:800;color:#5E7186}
 .sel-wrap{position:relative;display:block;min-width:0}
 .sel-wrap::after{content:'▾';position:absolute;right:13px;top:50%;transform:translateY(-50%);pointer-events:none;color:#5E7186;font-size:13px;line-height:1}
@@ -46,10 +58,12 @@ button,input{font-family:inherit}
 .pick-info .pill.pink{background:#DCE7FA;color:#14357F}
 .pick-info .pill.warn{background:#FFF3D6;color:#7A4B00;border:1px solid #F2D48A}
 .pick-info .pill.rec{background:#FFF8D6;color:#7A5200;border:1px solid #F2D48A}
-.pick-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:10px}
-.btn-add{flex:none;border:0;border-radius:99px;background:#1F4BB4;color:#fff;font:inherit;font-weight:800;font-size:16px;padding:12px 20px;min-height:48px;cursor:pointer;box-shadow:0 4px 12px rgba(230,73,128,.28)}
-.btn-add:hover{background:#0B2D85}
-.btn-add:disabled{background:#C9D6E2;box-shadow:none;cursor:not-allowed}
+.pick-row2{display:flex;align-items:flex-end;gap:10px 12px;margin-top:10px;flex-wrap:nowrap}
+.pick-row2 .field{flex:1 1 0;min-width:0;max-width:calc((100% - 24px) / 3)}
+.btn-add{flex:none;border:0;border-radius:99px;background:#1D8CF8;color:#fff;font:inherit;font-weight:800;font-size:16px;padding:12px 22px;min-height:48px;cursor:pointer;white-space:nowrap;box-shadow:0 6px 16px rgba(29,140,248,.38);transition:background .15s ease,box-shadow .15s ease,transform .08s ease}
+.btn-add:not(:disabled):hover{background:#0099FF;box-shadow:0 8px 20px rgba(0,153,255,.48)}
+.btn-add:not(:disabled):active{background:#0079E3;box-shadow:0 3px 10px rgba(0,121,227,.42);transform:scale(.98)}
+.btn-add:disabled{background:#9BCDF6;box-shadow:none;cursor:not-allowed}
 
 .date-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .date-field{display:inline-flex;align-items:center}
@@ -61,7 +75,9 @@ button,input{font-family:inherit}
 .qbtn:hover{border-color:#BDD1E3}
 .qbtn.on{background:#15324F;border-color:#15324F;color:#fff}
 .qbtn.on small{color:rgba(255,255,255,.8)}
-.date-line{margin-top:8px;font-size:13.5px;color:#324A60;font-weight:600;line-height:1.55}
+.date-line{margin-top:8px;font-size:13.5px;color:#324A60;font-weight:600;line-height:1.55;word-break:keep-all}
+.date-line .dl-row{overflow-wrap:anywhere}
+.date-line .dl-row + .dl-row{margin-top:2px}
 .date-line b{color:#15324F}
 
 .qr-card{background:#fff;border:1px solid #E3ECF4;border-radius:20px;padding:12px 13px 11px;box-shadow:0 6px 20px rgba(20,50,79,.08)}
@@ -76,12 +92,13 @@ button,input{font-family:inherit}
 .btn-preview{width:100%;margin-top:10px;border:0;border-radius:14px;background:#15324F;color:#fff;font:inherit;font-weight:800;font-size:15px;padding:10px;min-height:46px;cursor:pointer}
 .btn-preview:hover{background:#1E4368}
 .btn-preview:disabled{background:#C9D6E2;cursor:not-allowed}
-.sel-card{background:#fff;border:1px solid #E3ECF4;border-radius:20px;padding:11px 13px 12px;box-shadow:0 4px 16px rgba(20,50,79,.05)}
-.sel-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.sel-head h2{margin:0;font-size:17px;font-weight:800}
+/* 선택된 약물: 1번 카드 안(중단 일수 + 이 약 추가 바로 아래) */
+.sel-block{margin-top:11px;padding-top:10px;border-top:1.5px dashed #D6E1EB;min-width:0}
+.sel-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.sel-head h3{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.01em;color:#15324F}
 .cnt{background:#DCE7FA;color:#14357F;font-weight:800;font-size:13px;border-radius:99px;padding:1px 9px}
-.sel-list{list-style:none;margin:0;padding:0 2px 0 0;display:flex;flex-direction:column;gap:6px;max-height:184px;overflow-y:auto}
-.sel-item{display:flex;align-items:center;gap:9px;border:1.5px solid #E1EAF2;border-radius:14px;padding:7px 9px;cursor:pointer;background:#fff;flex:none}
+.sel-list{list-style:none;margin:0;padding:0 2px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;max-height:162px;overflow-y:auto}
+.sel-item{display:flex;align-items:center;gap:9px;border:1.5px solid #E1EAF2;border-radius:14px;padding:6px 9px;cursor:pointer;background:#fff;flex:none;min-width:0}
 .sel-item.active{border-color:#1F4BB4;background:#F6F9FE;box-shadow:0 0 0 2px #D6E3FB}
 .si-main{flex:1;min-width:0;display:flex;flex-direction:column}
 .si-main b{font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
@@ -89,7 +106,13 @@ button,input{font-family:inherit}
 .si-main span b{color:#14357F;font-size:12.5px}
 .sel-item .del{flex:none;border:0;background:#F0F4F8;color:#5E7186;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:14px;font-weight:800;line-height:1}
 .sel-item .del:hover{background:#DCE7FA;color:#14357F}
-.sel-empty{font-size:13.5px;color:#7A8B9C;text-align:center;padding:12px 4px}
+.sel-empty{font-size:13.5px;color:#7A8B9C;text-align:left;padding:2px 2px 3px}
+@media (max-width:640px){
+  .pick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pick-grid .field.dose{grid-column:1 / -1}
+  .pick-row2 .field{max-width:none}
+  .sel-list{grid-template-columns:minmax(0,1fr);max-height:196px}
+}
 
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#15324F;color:#fff;font-size:14.5px;font-weight:700;padding:11px 18px;border-radius:99px;box-shadow:0 8px 24px rgba(21,50,79,.3);opacity:0;pointer-events:none;transition:.2s;z-index:95;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -210,34 +233,37 @@ body.pat-mode{background:linear-gradient(180deg,#E6F0FE 0%,#F2F8FF 34%,#F8FBFF 1
   <div class="brand">
     <img id="doc-logo" class="doc-logo" alt="가톨릭대학교 서울성모병원">
   </div>
-  <button type="button" id="resetAll">다음 환자 (초기화)</button>
+  <button type="button" id="resetAll">초기화</button>
 </header>
 
 <main class="doc-main">
-  <div class="doc-left">
-    <section class="step" id="step1" aria-labelledby="h-step1">
-      <div class="step-h"><span class="num">1</span><h2 id="h-step1">약물 · 용량 · 중단 기간</h2></div>
-      <div class="pick-grid">
-        <label class="field" for="catSelect"><span>계열</span><span class="sel-wrap"><select id="catSelect"></select></span></label>
-        <label class="field" for="prodSelect"><span>약물 상품명</span><span class="sel-wrap"><select id="prodSelect" disabled></select></span></label>
-        <label class="field" for="doseSelect"><span>용량</span><span class="sel-wrap"><select id="doseSelect" disabled></select></span></label>
-        <label class="field" for="daysSelect"><span>중단 일수</span><span class="sel-wrap"><select id="daysSelect" disabled></select></span></label>
-      </div>
-      <div class="pick-info" id="pickInfo" aria-live="polite"></div>
-      <div class="pick-foot">
-        <button type="button" id="addDrug" class="btn-add" disabled>＋ 이 약 추가</button>
-      </div>
-    </section>
+  <section class="step" id="step1" aria-labelledby="h-step1">
+    <div class="step-h"><span class="num">1</span><h2 id="h-step1">약물명 / 중단 기간</h2></div>
+    <div class="pick-grid">
+      <label class="field" for="catSelect"><span>계열</span><span class="sel-wrap"><select id="catSelect"></select></span></label>
+      <label class="field" for="prodSelect"><span>약물 상품명</span><span class="sel-wrap"><select id="prodSelect" disabled></select></span></label>
+      <label class="field dose" for="doseSelect"><span>용량</span><span class="sel-wrap"><select id="doseSelect" disabled></select></span></label>
+    </div>
+    <div class="pick-info" id="pickInfo" aria-live="polite"></div>
+    <div class="pick-row2">
+      <label class="field" for="daysSelect"><span>중단 일수</span><span class="sel-wrap"><select id="daysSelect" disabled></select></span></label>
+      <button type="button" id="addDrug" class="btn-add" disabled>＋ 이 약 추가</button>
+    </div>
+    <div class="sel-block" id="selBlock" aria-labelledby="h-sel">
+      <div class="sel-head"><h3 id="h-sel">선택된 약물</h3><span class="cnt" id="selCount">0</span></div>
+      <ul class="sel-list" id="selList"></ul>
+      <div class="sel-empty" id="selEmpty">아직 선택한 약이 없습니다.</div>
+    </div>
+  </section>
 
-    <section class="step" id="step2" aria-labelledby="h-step2">
-      <div class="step-h"><span class="num">2</span><h2 id="h-step2">검사·시술일</h2></div>
-      <div class="date-row">
-        <label class="date-field" for="procDate"><input type="date" id="procDate" aria-label="검사·시술일"></label>
-        <div class="quick" id="quickDates"></div>
-      </div>
-      <div class="date-line" id="dateLine"></div>
-    </section>
-  </div>
+  <section class="step" id="step2" aria-labelledby="h-step2">
+    <div class="step-h"><span class="num">2</span><h2 id="h-step2">검사·시술일</h2></div>
+    <div class="date-row">
+      <label class="date-field" for="procDate"><input type="date" id="procDate" aria-label="검사·시술일"></label>
+      <div class="quick" id="quickDates"></div>
+    </div>
+    <div class="date-line" id="dateLine"></div>
+  </section>
 
   <aside class="doc-side">
     <section class="qr-card" id="qrCard" aria-labelledby="h-qr">
@@ -247,12 +273,6 @@ body.pat-mode{background:linear-gradient(180deg,#E6F0FE 0%,#F2F8FF 34%,#F8FBFF 1
         <canvas id="qrCanvas" hidden aria-label="환자용 QR 코드"></canvas>
       </div>
       <button type="button" id="previewBtn" class="btn-preview" disabled>환자 화면 미리보기 ↗</button>
-    </section>
-
-    <section class="sel-card" id="selCard" aria-labelledby="h-sel">
-      <div class="sel-head"><h2 id="h-sel">선택된 약물</h2><span class="cnt" id="selCount">0</span></div>
-      <ul class="sel-list" id="selList"></ul>
-      <div class="sel-empty" id="selEmpty">아직 선택한 약이 없습니다.</div>
     </section>
   </aside>
 </main>
@@ -2858,15 +2878,15 @@ function renderDate(){
   if (!D.date){
     line.innerHTML = '아직 시술일을 정하지 않았습니다.';
   } else {
-    var html = '검사·시술일: <b>' + fmtFull(D.date) + '</b>';
+    var html = '<div class="dl-row">검사·시술일: <b>' + fmtFull(D.date) + '</b></div>';
     var curList = effectiveList();
     if (curList.length){
       var pd = parseISO(D.date);
-      html += '<br>' + curList.map(function(it){
+      html += curList.map(function(it){
         var d = BY_CODE[it.code];
         var st = addDays(pd, -it.days), last = addDays(pd, -it.days - 1);
-        return '<span style="white-space:nowrap">' + esc(d.name) + ' → <b>' + fmtMD(st, D.date) + '부터 중단</b>(마지막 복용 ' + fmtMD(last, D.date) + ')</span>';
-      }).join(' · ');
+        return '<div class="dl-row dl-drug">' + esc(d.name) + ' → <b>' + fmtMD(st, D.date) + '부터 중단</b> <span class="dl-last">(마지막 복용 ' + fmtMD(last, D.date) + ')</span></div>';
+      }).join('');
     }
     line.innerHTML = html;
   }
