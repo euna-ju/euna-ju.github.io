@@ -120,52 +120,48 @@ button,input{font-family:inherit}
 /* ================= patient smartphone mode ================= */
 body.pat-mode{background:linear-gradient(180deg,#E6F0FE 0%,#F2F8FF 34%,#F8FBFF 100%)}
 .p-wrap{max-width:620px;margin:0 auto;padding:0 12px 28px}
-.p-top{padding:14px 0 4px;text-align:center}
-.p-logo{display:block;height:34px;width:auto;max-width:86%;margin:0 auto 10px}
-.p-pill{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#2A5CCB 0%,#1F4BB4 55%,#123581 100%);color:#fff;font-weight:800;font-size:17px;border-radius:99px;padding:6px 15px;box-shadow:0 4px 12px rgba(15,45,133,.22);letter-spacing:-.01em}
-.p-pill i{font-style:normal;font-size:15px;line-height:1}
-.p-title{margin:8px 0 0;font-size:46px;line-height:1.1;letter-spacing:-.035em;font-weight:900;color:#1F4BB4}
-.p-notice{margin:10px auto 0;max-width:540px;background:#DCE9FB;border:1.5px solid #B4CDF3;border-radius:16px;padding:10px 14px;font-size:18px;font-weight:700;color:#16305E;line-height:1.5;word-break:keep-all}
-.p-notice .p-red{color:#E03131;text-decoration:underline;text-decoration-color:#E03131;text-decoration-thickness:3px;text-underline-offset:4px;font-weight:800}
-.p-datebox{margin-top:12px;background:#fff;border:2px solid #C8D8F1;border-radius:20px;padding:12px 13px 11px;box-shadow:0 4px 16px rgba(20,60,130,.07);text-align:left}
+.p-top{padding:12px 0 2px;text-align:center}
+.p-logo{display:block;height:34px;width:auto;max-width:86%;margin:0 auto 8px}
+.p-pill{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#2A5CCB 0%,#1F4BB4 55%,#123581 100%);color:#fff;font-weight:800;font-size:19px;border-radius:99px;padding:7px 18px;box-shadow:0 4px 12px rgba(15,45,133,.22);letter-spacing:-.01em}
+.p-pill i{font-style:normal;font-size:16px;line-height:1}
+.p-notice{margin:9px auto 0;background:#DCE9FB;border:1.5px solid #B4CDF3;border-radius:16px;padding:9px 10px;font-size:15.5px;font-weight:700;color:#16305E;line-height:1.42;word-break:keep-all;text-wrap:balance}
+.p-notice .p-red{color:#E03131;text-decoration:underline;text-decoration-color:#E03131;text-decoration-thickness:2.5px;text-underline-offset:3px;font-weight:800}
+.p-datebox{margin-top:14px;background:#fff;border:2px solid #C8D8F1;border-radius:20px;padding:12px 13px 11px;box-shadow:0 4px 16px rgba(20,60,130,.07);text-align:left}
 .p-datebox label{display:block;font-size:18px;font-weight:800;color:#14357F;margin-bottom:7px}
 .p-datebox input{display:block;width:100%;font:inherit;font-size:24px;font-weight:800;color:#1B2A4A;padding:10px 13px;border-radius:14px;border:2px solid #C8D8F1;background:#F8FBFF;min-height:56px}
 .p-datebox input:focus{outline:none;border-color:#1F4BB4;box-shadow:0 0 0 4px #D6E3FB}
-.p-datenote{margin-top:7px;font-size:17px;color:#526784;line-height:1.5;font-weight:600;word-break:keep-all}
+.p-datenote{margin-top:7px;font-size:16px;color:#526784;line-height:1.5;font-weight:600;word-break:keep-all}
 
 .p-save{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;border:0;border-radius:20px;background:linear-gradient(135deg,#1F4BB4 0%,#0B2D85 100%);color:#fff;font:inherit;font-size:23px;font-weight:800;letter-spacing:-.01em;padding:16px 16px;min-height:66px;cursor:pointer;box-shadow:0 8px 22px rgba(15,45,133,.26)}
 .p-save:hover{filter:brightness(1.06)}
 .p-save:active{transform:scale(.99)}
 .p-save:disabled{opacity:.7;cursor:wait}
-.p-save-note{margin:8px 0 0;font-size:17px;color:#5E7186;text-align:center;font-weight:600;line-height:1.45;word-break:keep-all}
+.p-save-note{margin:8px 0 0;font-size:16px;color:#5E7186;text-align:center;font-weight:600;line-height:1.45;word-break:keep-all}
 
-.p-cards{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.p-cards{display:flex;flex-direction:column;gap:14px;margin-top:12px}
 .p-card{--acc:#1F4BB4;--accd:#14357F;--tint:#EAF0FC;--line:#BDCFF3;--tin:#F6F9FE;background:#fff;border:2px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 6px 20px rgba(20,60,130,.09)}
 .p-card.purple{--acc:#5A3FB8;--accd:#3F2A8A;--tint:#F0ECFB;--line:#D2C5F0;--tin:#FAF8FE}
-.p-card-head{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--tint);border-bottom:2px solid var(--line)}
-.p-badge{flex:none;display:inline-flex;align-items:center;gap:4px;background:var(--acc);color:#fff;font-size:19px;font-weight:800;letter-spacing:-.01em;border-radius:99px;padding:6px 12px 6px 10px;white-space:nowrap;box-shadow:0 2px 6px rgba(20,50,120,.18)}
-.p-badge i{font-style:normal;font-size:17px;line-height:1}
-.p-titlewrap{flex:1;min-width:0}
-.p-name{margin:0;font-size:23px;line-height:1.2;letter-spacing:-.02em;font-weight:900;color:#1B2A4A;word-break:keep-all}
+.p-card-head{padding:12px 14px 10px;background:var(--tint);border-bottom:2px solid var(--line)}
+.p-name{margin:0;font-size:27px;line-height:1.18;letter-spacing:-.02em;font-weight:900;color:#1B2A4A;word-break:keep-all}
 .p-name span{color:var(--acc)}
-.p-ing{margin-top:2px;font-size:15.5px;font-weight:700;color:#4A5D70;line-height:1.35;word-break:keep-all}
+.p-ing{margin-top:3px;font-size:15.5px;font-weight:700;color:#4A5D70;line-height:1.35;word-break:keep-all}
 
-.p-body{display:flex;align-items:stretch;gap:10px;padding:12px}
-.p-photo{position:relative;flex:0 0 42%;min-width:0;display:flex;align-items:center;justify-content:center;padding:8px;border:2px dashed var(--line);border-radius:18px;background:#fff;cursor:zoom-in}
-.p-photo img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain;border-radius:10px}
-.p-zoom{position:absolute;right:6px;bottom:6px;background:rgba(20,45,95,.85);color:#fff;font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 7px;white-space:nowrap}
-.p-side{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
-.p-box{border-radius:14px;background:var(--tint);border:1.5px solid var(--line);padding:6px}
-.p-box-h{display:flex;align-items:center;gap:4px;font-size:15px;line-height:1.25;font-weight:800;color:var(--accd);letter-spacing:-.02em;padding:2px 3px 6px;word-break:keep-all}
-.p-box-h i{font-style:normal;font-size:15px;line-height:1;flex:none}
-.p-box-in{background:#fff;border-radius:10px;padding:8px 6px;text-align:center;font-size:18px;font-weight:800;color:#1B2A4A;line-height:1.3;word-break:keep-all}
+.p-photo{position:relative;display:block;width:100%;margin:0;padding:8px 8px 0;border:0;background:transparent;font:inherit;cursor:zoom-in;-webkit-appearance:none;appearance:none;line-height:0}
+.p-photo img{display:block;width:100%;height:auto;border-radius:16px;background:#ABC4ED}
+.p-zoom{position:absolute;right:18px;bottom:10px;background:rgba(20,45,95,.86);color:#fff;font-size:13px;font-weight:800;line-height:1.3;border-radius:99px;padding:4px 10px;white-space:nowrap;letter-spacing:-.01em}
+.p-holds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:8px 10px 0;align-items:stretch}
+.p-box{display:flex;flex-direction:column;border-radius:14px;background:var(--tint);border:1.5px solid var(--line);padding:6px 5px 5px}
+.p-box-h{display:block;font-size:13px;line-height:1.25;font-weight:800;color:var(--accd);letter-spacing:-.02em;padding:1px 2px 5px;text-align:center;word-break:keep-all}
+.p-box-in{flex:1;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:10px;padding:8px 3px;text-align:center;font-size:17px;font-weight:800;color:#1B2A4A;line-height:1.28;word-break:keep-all}
 .p-box-in .em{color:var(--acc);font-weight:900}
-.p-box-in small{display:block;margin-top:3px;font-size:14px;font-weight:700;color:#5E7186;line-height:1.35;word-break:keep-all}
+.p-box-in .p-in-txt{display:block;max-width:100%}
+.p-box-in .p-tail{display:inline-block}
+.p-box-in .p-none{font-size:14.5px;font-weight:800;color:#5E7186;line-height:1.35;word-break:keep-all}
 
-.p-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:calc(100% - 24px);margin:0 12px 12px;border:1.5px solid var(--line);background:var(--tin);border-radius:14px;font:inherit;font-size:17px;font-weight:800;color:var(--accd);padding:11px 13px;min-height:48px;cursor:pointer;text-align:left}
+.p-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:calc(100% - 20px);margin:8px 10px 10px;border:1.5px solid var(--line);background:var(--tin);border-radius:14px;font:inherit;font-size:17px;font-weight:800;color:var(--accd);padding:11px 13px;min-height:48px;cursor:pointer;text-align:left}
 .p-toggle:hover{filter:brightness(.985)}
 .p-toggle .chev{font-size:16px;flex:none}
-.p-detail{margin:0 12px 12px;border:1px solid var(--line);border-radius:16px;padding:12px 12px 10px;background:var(--tin)}
+.p-detail{margin:0 10px 10px;border:1px solid var(--line);border-radius:16px;padding:12px 12px 10px;background:var(--tin)}
 .pd-block{margin-bottom:12px}
 .pd-block h3{margin:0 0 5px;font-size:18px;font-weight:800;color:#14357F}
 .pd-block p{margin:0;font-size:18px;line-height:1.62;color:#28425C;white-space:pre-line;word-break:keep-all}
@@ -174,7 +170,7 @@ body.pat-mode{background:linear-gradient(180deg,#E6F0FE 0%,#F2F8FF 34%,#F8FBFF 1
 .pd-link{display:inline-block;margin-top:4px;font-size:18px;font-weight:800;color:#1F4BB4;text-decoration:none;background:#EAF0FC;border:1px solid #BDCFF3;border-radius:99px;padding:10px 15px}
 .pd-note{margin-top:10px;font-size:18px;color:#6C7E90;line-height:1.5;word-break:keep-all}
 
-.p-warn{margin-top:16px;background:#FFF6D6;border:2px solid #F2DC93;border-radius:24px;padding:13px 13px 12px;box-shadow:0 6px 18px rgba(180,140,20,.1)}
+.p-warn{margin-top:14px;background:#FFF6D6;border:2px solid #F2DC93;border-radius:24px;padding:13px 13px 12px;box-shadow:0 6px 18px rgba(180,140,20,.1)}
 .p-warn-head{display:flex;align-items:center;gap:9px;margin-bottom:8px}
 .p-warn-ico{flex:none;width:38px;height:38px;border-radius:11px;background:#FFD43B;border:2.5px solid #5C4500;color:#5C4500;font-weight:900;font-size:25px;display:flex;align-items:center;justify-content:center;line-height:1}
 .p-warn h2{margin:0;font-size:21px;font-weight:900;color:#5C4500;letter-spacing:-.02em}
@@ -214,10 +210,12 @@ body.pat-mode{background:linear-gradient(180deg,#E6F0FE 0%,#F2F8FF 34%,#F8FBFF 1
 .p-modal-tip b{color:#A61E4D}
 
 @media (max-width:430px){
-  .p-title{font-size:42px}
-  .p-name{font-size:21px}
-  .p-box-in{font-size:17px}
-  .p-box-h{font-size:14px}
+  .p-pill{font-size:18px;padding:6px 16px}
+  .p-notice{font-size:15px;padding:8px 9px}
+  .p-name{font-size:25.5px}
+  .p-ing{font-size:15px}
+  .p-box-h{font-size:12.5px}
+  .p-box-in{font-size:16.5px}
   .p-warn li{font-size:17px}
   .step{padding:13px 12px 14px}
   .doc-top{gap:8px;padding:9px 12px}
@@ -283,16 +281,8 @@ body.pat-mode{background:linear-gradient(180deg,#E6F0FE 0%,#F2F8FF 34%,#F8FBFF 1
   <div class="p-wrap">
     <header class="p-top">
       <img id="p-logo" class="p-logo" alt="가톨릭대학교 서울성모병원">
-      <div class="p-pill"><span>서울성모병원 심뇌혈관병원</span><i aria-hidden="true">♥</i></div>
-      <h1 class="p-title">약중단 안내</h1>
-      <p class="p-notice">검사 및 시술 전, 아래 약은 <b class="p-red">미리 중단</b>이 필요합니다.<br>복용 중인 약을 확인해 주세요.</p>
-      <div class="p-datebox">
-        <label for="p-date">검사·시술 날짜 선택</label>
-        <input type="date" id="p-date">
-        <div class="p-datenote" id="p-dateNote">날짜를 선택하면 모든 약의 중단 시작일이 자동으로 계산됩니다.</div>
-      </div>
-      <button type="button" class="p-save" id="p-save">📸 사진으로 저장하기</button>
-      <div class="p-save-note">이 안내를 사진(갤러리)으로 저장해 두면 나중에 다시 보기 편해요.</div>
+      <div class="p-pill"><span>약 중단 안내문</span><i aria-hidden="true">♥</i></div>
+      <p class="p-notice">검사/시술 전에 의사의 지시에 따라 복용중인 약을 <b class="p-red">미리 중단</b>합니다.</p>
     </header>
     <main id="p-cards" class="p-cards"></main>
     <section class="p-warn" aria-labelledby="p-warn-h">
@@ -302,6 +292,13 @@ body.pat-mode{background:linear-gradient(180deg,#E6F0FE 0%,#F2F8FF 34%,#F8FBFF 1
         <li>위 약을 복용 중이거나 중단이 필요한 경우, 반드시 검사·시술 전 담당 의료진 또는 간호사에게 알려주세요.</li>
       </ul>
     </section>
+    <section class="p-datebox" aria-labelledby="p-dateLabel">
+      <label id="p-dateLabel" for="p-date">검사·시술 날짜 선택</label>
+      <input type="date" id="p-date">
+      <div class="p-datenote" id="p-dateNote">날짜를 선택하면 모든 약의 중단 시작일이 자동으로 계산됩니다.</div>
+    </section>
+    <button type="button" class="p-save" id="p-save">📸 사진으로 저장하기</button>
+    <div class="p-save-note">이 안내를 사진(갤러리)으로 저장해 두면 나중에 다시 보기 편해요.</div>
     <footer class="p-foot">
       <svg class="p-wave" viewBox="0 0 390 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 C 70 -6, 150 44, 230 22 S 340 2, 390 22 L390 56 L0 56 Z" fill="#CFE2FB"/><path d="M0 38 C 80 14, 170 52, 260 32 S 350 16, 390 32 L390 56 L0 56 Z" fill="#A6C9F5"/></svg>
       <div class="p-foot-inner">
@@ -3147,13 +3144,13 @@ function cCheck(ctx, cx, cy, r){
   ctx.restore();
 }
 
-/* ---------- patient: save the guide as a PNG photo (pure canvas) ---------- */
+/* ---------- patient: save the guide as a PNG photo (pure canvas, 3:4 = 1080x1440) ---------- */
 function paintGuide(ctx, iso, items, imgs){
-  var W = 1080, PAD = 44, CW = W - PAD * 2;
+  var W = 1080, TARGET_H = 1440, PAD = 36, CW = W - PAD * 2;
   var FONT = "'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
   var INK = '#1B2A4A', MUTED = '#5E7186', RED = '#E03131';
   var pd = iso ? parseISO(iso) : null;
-  var y = 44;
+  var y = 20;
   ctx.textBaseline = 'top';
   ctx.textAlign = 'left';
 
@@ -3202,75 +3199,125 @@ function paintGuide(ctx, iso, items, imgs){
       ctx.textAlign = 'left';
       ctx.fillText(p.t, cx, yy);
       var pw = ctx.measureText(p.t).width;
-      if (p.underline) ctx.fillRect(cx, yy + sz * 0.98, pw, Math.max(3, Math.round(sz / 10)));
+      if (p.underline) ctx.fillRect(cx, yy + sz * 1.02, pw, Math.max(3, Math.round(sz / 10)));
       cx += pw;
     }
     return tot;
   }
+  function sampleColor(im, sx, sy){
+    try {
+      var c = document.createElement('canvas'); c.width = 1; c.height = 1;
+      var x1 = c.getContext('2d');
+      x1.drawImage(im, sx, sy, 1, 1, 0, 0, 1, 1);
+      var px = x1.getImageData(0, 0, 1, 1).data;
+      return 'rgb(' + px[0] + ',' + px[1] + ',' + px[2] + ')';
+    } catch (e){ return ''; }
+  }
+  /* wide photo band: crisp photo at natural aspect, background extended to full card width */
+  function drawPhotoBand(x, yy, w, h, im, radius){
+    ctx.save();
+    cRRect(ctx, x, yy, w, h, radius); ctx.clip();
+    var topC = '#ABC4ED', botC = '#6484CD';
+    if (im && im.width){
+      topC = sampleColor(im, 2, 2) || topC;
+      botC = sampleColor(im, 2, im.height - 3) || botC;
+    }
+    ctx.fillStyle = topC; ctx.fillRect(x, yy, w, h);
+    if (im && im.width){
+      var sc = Math.min(w / im.width, h / im.height);
+      var dw = im.width * sc, dh = im.height * sc;
+      var dx = x + (w - dw) / 2, dy = yy + (h - dh) / 2;
+      /* bottom KPIC stripe of the source photo extended across the full band */
+      var stripeH = dh * (33 / 426);
+      ctx.fillStyle = botC; ctx.fillRect(x, dy + dh - stripeH, w, stripeH);
+      ctx.drawImage(im, dx, dy, dw, dh);
+    }
+    ctx.restore();
+    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(20,50,110,.16)';
+    cRRect(ctx, x, yy, w, h, radius); ctx.stroke();
+  }
 
   var logo = imgs ? imgs.__logo : null;
 
-  /* ---- hospital logo ---- */
+  /* ---- 1) hospital logo ---- */
   if (logo && logo.width){
-    var lw = 340, lh = lw * logo.height / logo.width;
+    var lw = 286, lh = lw * logo.height / logo.width;
     ctx.drawImage(logo, (W - lw) / 2, y, lw, lh);
-    y += lh + 20;
-  } else { y += 6; }
+    y += lh + 6;
+  } else { y += 4; }
 
-  /* ---- pill badge ---- */
-  var pillTxt = '서울성모병원 심뇌혈관병원';
-  font('800', 34);
-  var pw = ctx.measureText(pillTxt).width + 28 + 34 + 12 + 30;
-  var px0 = (W - pw) / 2, ph = 62;
+  /* ---- 2) blue pill badge: 약 중단 안내문 ---- */
+  var pillTxt = '약 중단 안내문';
+  font('800', 28);
+  var ptw = ctx.measureText(pillTxt).width;
+  var ph = 46;
+  var pw = Math.ceil(ptw) + 26 + 10 + 24 + 20;
+  var px0 = (W - pw) / 2;
   var pg = ctx.createLinearGradient(0, y, 0, y + ph);
   pg.addColorStop(0, '#2A5CCB'); pg.addColorStop(0.55, '#1F4BB4'); pg.addColorStop(1, '#123581');
   ctx.fillStyle = pg; cRRect(ctx, px0, y, pw, ph, ph / 2); ctx.fill();
-  text(pillTxt, px0 + 28, y + 13, '800', 34, '#FFFFFF');
-  cHeart(ctx, px0 + pw - 42, y + ph / 2, 13, '#FFFFFF');
-  y += ph + 14;
+  text(pillTxt, px0 + 26, y + Math.round((ph - 30) / 2), '800', 28, '#FFFFFF');
+  cHeart(ctx, px0 + pw - 12 - 12, y + ph / 2, 9, '#FFFFFF');
+  y += ph + 6;
 
-  /* ---- title ---- */
-  font('800', 104);
-  var tw = ctx.measureText('약중단 안내').width;
-  var tx = (W - tw) / 2;
-  ctx.fillStyle = '#1F4BB4';
-  ctx.fillText('약중단 안내', tx, y);
-  ctx.strokeStyle = '#4A86E8'; ctx.lineWidth = 8; ctx.lineCap = 'round';
-  var cyT = y + 58;
-  function ray(x1, y1, x2, y2){ ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
-  ray(tx - 18, cyT - 26, tx - 46, cyT - 44);
-  ray(tx - 26, cyT, tx - 60, cyT);
-  ray(tx - 18, cyT + 26, tx - 46, cyT + 44);
-  var rx = tx + tw;
-  ray(rx + 18, cyT - 26, rx + 46, cyT - 44);
-  ray(rx + 26, cyT, rx + 60, cyT);
-  ray(rx + 18, cyT + 26, rx + 46, cyT + 44);
-  y += 104 + 10;
-
-  /* ---- notice box ---- */
-  var nH = 126;
-  ctx.fillStyle = '#DCE9FB'; cRRect(ctx, PAD, y, CW, nH, 28); ctx.fill();
-  ctx.lineWidth = 3; ctx.strokeStyle = '#B4CDF3'; cRRect(ctx, PAD, y, CW, nH, 28); ctx.stroke();
-  partsLine([
-    {t: '검사 및 시술 전, 아래 약은 ', c: '#16305E'},
+  /* ---- 3) one-line notice ---- */
+  var noticeParts = [
+    {t: '검사/시술 전에 의사의 지시에 따라 복용중인 약을 ', c: '#16305E'},
     {t: '미리 중단', c: RED, underline: true, weight: '800'},
-    {t: '이 필요합니다.', c: '#16305E'}
-  ], W / 2, y + 24, '700', 33, 'center');
-  partsLine([{t: '복용 중인 약을 확인해 주세요.', c: '#16305E'}], W / 2, y + 70, '700', 33, 'center');
-  y += nH + 20;
+    {t: '합니다.', c: '#16305E'}
+  ];
+  var nf = 27;
+  while (nf > 14 && partsWidth(noticeParts, '700', nf) > CW - 44) nf -= 1;
+  var nH = 46;
+  ctx.fillStyle = '#DCE9FB'; cRRect(ctx, PAD, y, CW, nH, 15); ctx.fill();
+  ctx.lineWidth = 2.5; ctx.strokeStyle = '#B4CDF3'; cRRect(ctx, PAD, y, CW, nH, 15); ctx.stroke();
+  partsLine(noticeParts, W / 2, y + Math.round((nH - nf * 1.14) / 2) + 1, '700', nf, 'center');
+  y += nH;
+  var headerBottom = y;
 
-  /* ---- procedure date box ---- */
-  var dateVal = pd ? fmtFull(iso) : '검사·시술 날짜를 선택해 주세요';
-  var dateSub = pd ? '환자 화면에서 날짜를 바꾸면 중단 시작일도 함께 바뀝니다.' : '위 날짜 칸에서 검사·시술 날짜를 고르면 중단 시작일이 계산됩니다.';
-  var dbH = 150;
-  ctx.fillStyle = '#FFFFFF'; cRRect(ctx, PAD, y, CW, dbH, 28); ctx.fill();
-  ctx.lineWidth = 3; ctx.strokeStyle = '#C8D8F1'; cRRect(ctx, PAD, y, CW, dbH, 28); ctx.stroke();
-  text('검사·시술 날짜 선택', PAD + 30, y + 20, '800', 28, '#14357F');
-  text(dateVal, PAD + 30, y + 58, '800', 46, pd ? INK : '#7A8B9C');
-  text(dateSub, PAD + 30, y + 114, '600', 23, MUTED);
-  y += dbH + 20;
+  /* ---- warning box measurement ---- */
+  var warnBullets = [
+    '항응고제(예: 와파린, NOAC 등) 및 항혈소판제(예: 아스피린, 클로피도그렐 등)는 검사·시술 종류에 따라 중단 시점이 달라집니다.',
+    '위 약을 복용 중이거나 중단이 필요한 경우, 반드시 검사·시술 전 담당 의료진 또는 간호사에게 알려주세요.'
+  ];
+  var wPadX = 22, wPadY = 14, wFont = 21, wLH = 27, wGap = 6, wTitleH = 38;
+  var wBulletW = CW - wPadX * 2 - 32;
+  var bLines = warnBullets.map(function(t){ return wrap(t, wBulletW, '700', wFont); });
+  var bTotal = 0; bLines.forEach(function(ls, i){ bTotal += ls.length * wLH + (i ? wGap : 0); });
+  var warnH = wPadY + wTitleH + 2 + bTotal + wPadY;
 
-  /* ---- drug cards ---- */
+  /* ---- vertical budget: 3:4 (1080x1440) for 1-2 drugs, grow only when it overflows ---- */
+  var FOOT_H = 90;
+  var gapTop = 8, gapWarn = 8, gapFoot = 6, cardGap = 10, bottomPad = 6;
+  var cardPad = 16, innerW = CW - cardPad * 2;
+  var headH = 96, holdsH = 79, padPhotoTop = 6, padPhotoBottom = 6, padCardBottom = 8;
+  var ASPECT = 426 / 780;
+  var photoNaturalH = Math.round(innerW * ASPECT);
+  var chromeH = headH + padPhotoTop + padPhotoBottom + holdsH + padCardBottom;
+  var maxCardH = chromeH + photoNaturalH + 4;
+  var MIN_CARD_H = 440;
+  var avail = TARGET_H - headerBottom - gapTop - warnH - gapWarn - gapFoot - FOOT_H - bottomPad;
+  var n = items.length;
+  var cardH;
+  if (n <= 0) cardH = 0;
+  else if (n === 1){
+    var spare = Math.max(0, avail - maxCardH);
+    cardH = Math.min(avail, maxCardH + Math.floor(spare * 0.5));
+    var left = avail - cardH;
+    gapTop += Math.floor(left * 0.55);
+    gapWarn += left - Math.floor(left * 0.55);
+  } else if (n === 2){
+    cardH = Math.floor((avail - cardGap) / 2);
+  } else {
+    cardH = MIN_CARD_H;
+  }
+  var cardsTop = headerBottom + gapTop;
+  var cardsBottom = cardsTop + (n * cardH + Math.max(0, n - 1) * cardGap);
+  var warnY = cardsBottom + gapWarn;
+  var totalH = Math.max(TARGET_H, warnY + warnH + gapFoot + FOOT_H + bottomPad);
+
+  /* ---- 4) drug cards ---- */
+  var lastBandH = 0;
   items.forEach(function(it, idx){
     var d = it.d, days = it.days;
     var isB = idx % 2 === 0;
@@ -3279,144 +3326,111 @@ function paintGuide(ctx, iso, items, imgs){
     var TINT = isB ? '#EAF0FC' : '#F0ECFB';
     var LINE = isB ? '#BDCFF3' : '#D2C5F0';
     var cardX = PAD, cardW = CW;
-    var padX = 26;
-    var titleX = cardX + 24 + 190 + 24;
-    var ingLines = wrap('(성분명: ' + d.ing + ')', cardX + cardW - 26 - titleX, '700', 28);
-    var headH = 22 + 54 + 8 + ingLines.length * 36 + 20;
-    var bodyH = 352;
-    var cardH = headH + 20 + bodyH + 24;
+    var cy = cardsTop + idx * (cardH + cardGap);
 
     ctx.save();
-    cRRect(ctx, cardX, y, cardW, cardH, 34); ctx.clip();
-    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(cardX, y, cardW, cardH);
-    ctx.fillStyle = TINT; ctx.fillRect(cardX, y, cardW, headH);
+    cRRect(ctx, cardX, cy, cardW, cardH, 30); ctx.clip();
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(cardX, cy, cardW, cardH);
+    ctx.fillStyle = TINT; ctx.fillRect(cardX, cy, cardW, headH);
     ctx.restore();
-    ctx.fillStyle = LINE; ctx.fillRect(cardX, y + headH - 3, cardW, 3);
-    ctx.lineWidth = 3; ctx.strokeStyle = LINE; cRRect(ctx, cardX, y, cardW, cardH, 34); ctx.stroke();
+    ctx.fillStyle = LINE; ctx.fillRect(cardX, cy + headH - 2.5, cardW, 2.5);
+    ctx.lineWidth = 2.5; ctx.strokeStyle = LINE; cRRect(ctx, cardX, cy, cardW, cardH, 30); ctx.stroke();
 
-    var bw = 190, bh = 64, bx = cardX + 24, by = y + (headH - bh) / 2;
-    ctx.fillStyle = ACC; cRRect(ctx, bx, by, bw, bh, bh / 2); ctx.fill();
-    cCapsule(ctx, bx + 38, by + bh / 2, 34, 15, -0.6, '#FFFFFF', ACC);
-    text('약 ' + (idx + 1), bx + 66, by + 13, '800', 34, '#FFFFFF');
-
-    partsLine([{t: d.base, c: INK}, {t: ' ' + d.strength, c: ACC}], titleX, y + 22, '800', 52, 'left');
-    linesBlock(ingLines, titleX, y + 22 + 54 + 8, '700', 28, '#44586C', 36);
-
-    var bodyY = y + headH + 20;
-    var photoX = cardX + padX, photoW = 372, photoH = bodyH;
-    ctx.fillStyle = '#FFFFFF'; cRRect(ctx, photoX, bodyY, photoW, photoH, 26); ctx.fill();
-    ctx.save(); ctx.setLineDash([16, 11]); ctx.lineWidth = 4; ctx.strokeStyle = LINE;
-    cRRect(ctx, photoX, bodyY, photoW, photoH, 26); ctx.stroke(); ctx.restore();
-    var im = imgs ? imgs[d.code] : null;
-    if (im && im.width){
-      var availW = photoW - 44, availH = photoH - 44;
-      var sc = Math.min(availW / im.width, availH / im.height);
-      var dw = im.width * sc, dh = im.height * sc;
-      var dx = photoX + (photoW - dw) / 2, dy = bodyY + (photoH - dh) / 2;
-      ctx.save(); cRRect(ctx, dx, dy, dw, dh, 14); ctx.clip();
-      ctx.drawImage(im, dx, dy, dw, dh); ctx.restore();
-      ctx.lineWidth = 2; ctx.strokeStyle = '#E1EAF2'; cRRect(ctx, dx, dy, dw, dh, 14); ctx.stroke();
-    } else {
-      text('실물 약 사진', photoX + photoW / 2, bodyY + photoH / 2 - 16, '700', 28, '#7A8B9C', 'center');
+    /* big drug name + ingredient line */
+    var nameX = cardX + cardPad + 2;
+    var nsz = 43;
+    var nmW = partsWidth([{t: d.base, weight: '900', size: nsz}, {t: ' ' + d.strength, weight: '900', size: nsz}], '900', nsz);
+    while (nsz > 28 && nmW > innerW - 8){
+      nsz -= 1;
+      nmW = partsWidth([{t: d.base, weight: '900', size: nsz}, {t: ' ' + d.strength, weight: '900', size: nsz}], '900', nsz);
     }
+    partsLine([{t: d.base, c: INK}, {t: ' ' + d.strength, c: ACC}], nameX, cy + 10, '900', nsz, 'left');
+    text('(성분명: ' + d.ing + ')', nameX, cy + 10 + Math.round(nsz * 1.16) + 2, '700', 23, '#44586C');
 
-    var sx = photoX + photoW + 24;
-    var sw = cardX + cardW - padX - sx;
-    var gap = 14;
-    var b1H = 144;
-    var b2H = bodyH - gap - b1H;
+    /* wide photo band */
+    var bandX = cardX + cardPad, bandW = innerW;
+    var photoAvailH = cardH - chromeH;
+    var bandH = Math.min(photoAvailH, photoNaturalH);
+    var extra = photoAvailH - bandH;
+    var bandY = cy + headH + padPhotoTop + Math.floor(extra / 2);
+    lastBandH = bandH;
+    drawPhotoBand(bandX, bandY, bandW, bandH, imgs ? imgs[d.code] : null, 18);
 
-    function boxBase(byy, bhh, header, iconFn){
-      ctx.fillStyle = TINT; cRRect(ctx, sx, byy, sw, bhh, 24); ctx.fill();
-      ctx.lineWidth = 2.5; ctx.strokeStyle = LINE; cRRect(ctx, sx, byy, sw, bhh, 24); ctx.stroke();
-      var hx = sx + 22, hy = byy + 14;
-      iconFn(hx, hy);
-      text(header, hx + 46, byy + 15, '800', 30, ACCD);
-      var ix = sx + 14, iy = byy + 60, iw = sw - 28, ih = bhh - 60 - 12;
-      ctx.fillStyle = '#FFFFFF'; cRRect(ctx, ix, iy, iw, ih, 16); ctx.fill();
-      return {ix: ix, iy: iy, iw: iw, ih: ih};
+    /* two hold boxes side by side */
+    var holdsY = cy + cardH - padCardBottom - holdsH;
+    var hGap = 12;
+    var boxW = Math.floor((innerW - hGap) / 2);
+    function holdBox(bx, header){
+      ctx.fillStyle = TINT; cRRect(ctx, bx, holdsY, boxW, holdsH, 18); ctx.fill();
+      ctx.lineWidth = 2.2; ctx.strokeStyle = LINE; cRRect(ctx, bx, holdsY, boxW, holdsH, 18); ctx.stroke();
+      text(header, bx + boxW / 2, holdsY + 6, '800', 21, ACCD, 'center');
+      var ix = bx + 6, iy = holdsY + 29, iw = boxW - 12, ih = holdsH - 29 - 6;
+      ctx.fillStyle = '#FFFFFF'; cRRect(ctx, ix, iy, iw, ih, 12); ctx.fill();
+      return {cx: ix + iw / 2, cy: iy + ih / 2, iw: iw, ih: ih};
     }
-
-    var B1 = boxBase(bodyY, b1H, '검사·시술 약 중단 시점', function(hx, hy){
-      cCalendar(ctx, hx, hy + 1, 32, ACC);
-    });
+    var B1 = holdBox(bandX, '검사·시술일 기준');
     partsLine([
-      {t: '검사·시술 ', c: INK},
-      {t: days + '일 전', c: ACC},
-      {t: '부터 중단', c: INK}
-    ], B1.ix + B1.iw / 2, B1.iy + (B1.ih - 40) / 2, '800', 38, 'center');
+      {t: days + '일 전', c: ACC, weight: '900'},
+      {t: ' 중단', c: INK}
+    ], B1.cx, B1.cy - 16, '800', 30, 'center');
 
-    var B2 = boxBase(bodyY + b1H + gap, b2H, '검사일 기준 복용 금지 시작일', function(hx, hy){
-      cBan(ctx, hx + 16, hy + 17, 15, ACC);
-    });
     if (pd){
-      var st = addDays(pd, -days), last = addDays(pd, -days - 1);
+      var st = addDays(pd, -days);
+      var B2 = holdBox(bandX + boxW + hGap, '검사일 ' + fmtMD(pd, iso) + ' 기준');
       partsLine([
-        {t: fmtMD(st, iso), c: ACC},
-        {t: '부터', c: INK}
-      ], B2.ix + B2.iw / 2, B2.iy + 8, '800', 40, 'center');
-      text('드시지 마세요', B2.ix + B2.iw / 2, B2.iy + 50, '800', 40, INK, 'center');
-      text('마지막 복용: ' + fmtMD(last, iso), B2.ix + B2.iw / 2, B2.iy + 96, '700', 24, MUTED, 'center');
+        {t: fmtMD(st, iso), c: ACC, weight: '900'},
+        {t: '부터 중단', c: INK}
+      ], B2.cx, B2.cy - 16, '800', 30, 'center');
     } else {
-      partsLine([
-        {t: '검사일 ', c: INK},
-        {t: '___일', c: ACC},
-        {t: '부터', c: INK}
-      ], B2.ix + B2.iw / 2, B2.iy + 8, '800', 40, 'center');
-      text('드시지 마세요', B2.ix + B2.iw / 2, B2.iy + 50, '800', 40, INK, 'center');
-      text('위에서 검사·시술 날짜를 선택하세요', B2.ix + B2.iw / 2, B2.iy + 96, '700', 23, MUTED, 'center');
+      var B2n = holdBox(bandX + boxW + hGap, '검사일 미정 기준');
+      text('아래에서 날짜를 선택하세요', B2n.cx, B2n.cy - 13, '800', 23, MUTED, 'center');
     }
-
-    y += cardH + 18;
   });
 
-  /* ---- yellow warning box ---- */
-  var wX = PAD, wW = CW, wPad = 28, leftW = 210;
-  var tx0 = wX + wPad + 36 + leftW + 16;
-  var bW = wX + wW - wPad - tx0;
-  var warnBullets = [
-    '항응고제(예: 와파린, NOAC 등) 및 항혈소판제(예: 아스피린, 클로피도그렐 등)는 검사·시술 종류에 따라 중단 시점이 달라집니다.',
-    '위 약을 복용 중이거나 중단이 필요한 경우, 반드시 검사·시술 전 담당 의료진 또는 간호사에게 알려주세요.'
-  ];
-  var bLines = warnBullets.map(function(t){ return wrap(t, bW - 44, '700', 27); });
-  var bTotal = 0; bLines.forEach(function(ls){ bTotal += ls.length * 38 + 14; }); bTotal -= 14;
-  var wH = Math.max(wPad * 2 + bTotal, 236);
-  ctx.fillStyle = '#FFF6D6'; cRRect(ctx, wX, y, wW, wH, 30); ctx.fill();
-  ctx.lineWidth = 3; ctx.strokeStyle = '#F2DC93'; cRRect(ctx, wX, y, wW, wH, 30); ctx.stroke();
-  var triCx = wX + wPad + leftW / 2;
-  cWarnTriangle(ctx, triCx, y + wPad + 38, 76);
-  var tLines = ['꼭 확인해', '주세요!'];
-  linesBlock(tLines, triCx, y + wPad + 90, '800', 32, '#5C4500', 40, 'center');
-  var by = y + wPad;
-  bLines.forEach(function(ls){
-    cCheck(ctx, tx0 + 15, by + 16, 15);
-    linesBlock(ls, tx0 + 44, by, '700', 27, '#4A3A12', 38);
-    by += ls.length * 38 + 14;
+  /* ---- 5) yellow warning box ---- */
+  var wX = PAD, wW = CW;
+  ctx.fillStyle = '#FFF6D6'; cRRect(ctx, wX, warnY, wW, warnH, 26); ctx.fill();
+  ctx.lineWidth = 2.5; ctx.strokeStyle = '#F2DC93'; cRRect(ctx, wX, warnY, wW, warnH, 26); ctx.stroke();
+  cWarnTriangle(ctx, wX + wPadX + 20, warnY + wPadY + 20, 40);
+  text('꼭 확인해 주세요!', wX + wPadX + 50, warnY + wPadY + 4, '800', 27, '#5C4500');
+  var by = warnY + wPadY + wTitleH + 2;
+  bLines.forEach(function(ls, i){
+    if (i) by += wGap;
+    cCheck(ctx, wX + wPadX + 12, by + 14, 12);
+    linesBlock(ls, wX + wPadX + 32, by, '700', wFont, '#4A3A12', wLH);
+    by += ls.length * wLH;
   });
-  y += wH + 14;
 
-  /* ---- blue wave footer ---- */
-  var footTop = y + 4;
+  /* ---- 6) blue wave footer ---- */
+  var footTop = totalH - FOOT_H;
   ctx.save();
   ctx.fillStyle = '#CFE2FB';
-  ctx.beginPath(); ctx.moveTo(0, footTop + 30);
-  ctx.bezierCurveTo(270, footTop - 18, 560, footTop + 66, 1080, footTop + 8);
-  ctx.lineTo(1080, footTop + 240); ctx.lineTo(0, footTop + 240); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(0, footTop + 16);
+  ctx.bezierCurveTo(270, footTop - 10, 560, footTop + 36, 1080, footTop + 4);
+  ctx.lineTo(1080, totalH); ctx.lineTo(0, totalH); ctx.closePath(); ctx.fill();
   ctx.fillStyle = '#A6C9F5';
-  ctx.beginPath(); ctx.moveTo(0, footTop + 62);
-  ctx.bezierCurveTo(300, footTop + 16, 650, footTop + 96, 1080, footTop + 42);
-  ctx.lineTo(1080, footTop + 240); ctx.lineTo(0, footTop + 240); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(0, footTop + 32);
+  ctx.bezierCurveTo(300, footTop + 8, 650, footTop + 50, 1080, footTop + 20);
+  ctx.lineTo(1080, totalH); ctx.lineTo(0, totalH); ctx.closePath(); ctx.fill();
   ctx.restore();
-  var fy = footTop + 46;
+  var fy = footTop + 8;
   if (logo && logo.width){
-    var flw = 250, flh = flw * logo.height / logo.width;
+    var flw = 170, flh = flw * logo.height / logo.width;
     ctx.drawImage(logo, (W - flw) / 2, fy, flw, flh);
-    fy += flh + 10;
+    fy += flh + 3;
   }
-  text('가톨릭대학교 서울성모병원 심뇌혈관병원', W / 2, fy, '800', 30, '#14357F', 'center');
-  text('euna-ju.github.io/drug-guide', W / 2, fy + 42, '700', 22, '#3E659B', 'center');
-  y = fy + 42 + 22 + 40;
-  return y;
+  text('가톨릭대학교 서울성모병원 심뇌혈관병원', W / 2, fy, '800', 20, '#14357F', 'center');
+  text('euna-ju.github.io/drug-guide', W / 2, fy + 24, '700', 15, '#3E659B', 'center');
+
+  try {
+    window.__GUIDE_LAYOUT__ = {
+      w: W, h: totalH, targetH: TARGET_H, cardCount: n, cardH: cardH, cardW: CW,
+      headH: headH, bandH: lastBandH, photoNaturalH: photoNaturalH,
+      noticeFont: nf, noticeOneLine: partsWidth(noticeParts, '700', nf) <= CW - 44,
+      warnH: warnH, footerTop: footTop
+    };
+  } catch (e) {}
+  return totalH;
 }
 
 function buildGuideCanvas(iso, items){
@@ -3471,26 +3485,21 @@ function initPatient(parsed){
     var d = it.d;
     return '<article class="p-card ' + (i % 2 === 0 ? 'blue' : 'purple') + '" data-code="' + d.code + '">' +
       '<div class="p-card-head">' +
-        '<span class="p-badge"><i aria-hidden="true">💊</i>약 ' + (i + 1) + '</span>' +
-        '<div class="p-titlewrap">' +
-          '<h2 class="p-name">' + esc(d.base) + ' <span>' + esc(d.strength) + '</span></h2>' +
-          '<div class="p-ing">(성분명: ' + esc(d.ing) + ')</div>' +
-        '</div>' +
+        '<h2 class="p-name">' + esc(d.base) + ' <span>' + esc(d.strength) + '</span></h2>' +
+        '<div class="p-ing">(성분명: ' + esc(d.ing) + ')</div>' +
       '</div>' +
-      '<div class="p-body">' +
-        '<button type="button" class="p-photo" data-code="' + d.code + '" aria-label="' + esc(d.name) + ' 사진 크게 보기">' +
-          '<img src="' + d.img + '" alt="' + esc(d.name) + ' 실물 알약 사진">' +
-          '<span class="p-zoom">사진 크게 보기</span>' +
-        '</button>' +
-        '<div class="p-side">' +
-          '<div class="p-box p-box-stop">' +
-            '<div class="p-box-h"><i aria-hidden="true">📅</i>검사·시술 약 중단 시점</div>' +
-            '<div class="p-box-in"><b>검사·시술 <span class="em">' + it.days + '일 전</span>부터 중단</b></div>' +
-          '</div>' +
-          '<div class="p-box p-box-ban" data-ban="' + d.code + '">' +
-            '<div class="p-box-h"><i aria-hidden="true">🚫</i>검사일 기준 복용 금지 시작일</div>' +
-            '<div class="p-box-in"></div>' +
-          '</div>' +
+      '<button type="button" class="p-photo" data-code="' + d.code + '" aria-label="' + esc(d.name) + ' 사진 크게 보기">' +
+        '<img src="' + d.img + '" alt="' + esc(d.name) + ' 실물 알약 사진">' +
+        '<span class="p-zoom">🔍 사진 크게 보기</span>' +
+      '</button>' +
+      '<div class="p-holds">' +
+        '<div class="p-box p-box-stop">' +
+          '<div class="p-box-h">검사·시술일 기준</div>' +
+          '<div class="p-box-in"><span class="p-in-txt"><span class="em">' + it.days + '일 전</span> <span class="p-tail">중단</span></span></div>' +
+        '</div>' +
+        '<div class="p-box p-box-ban" data-ban="' + d.code + '">' +
+          '<div class="p-box-h">검사일 미정 기준</div>' +
+          '<div class="p-box-in"></div>' +
         '</div>' +
       '</div>' +
       '<button type="button" class="p-toggle" aria-expanded="false" aria-controls="pd-' + d.code + '" data-code="' + d.code + '">이 약 자세히 보기 <span class="chev">▾</span></button>' +
@@ -3533,15 +3542,17 @@ function initPatient(parsed){
   function applyPatient(iso){
     var pd = iso ? parseISO(iso) : null;
     items.forEach(function(it){
-      var box = document.querySelector('.p-box-ban[data-ban="' + it.code + '"] .p-box-in');
-      if (!box) return;
+      var ban = document.querySelector('.p-box-ban[data-ban="' + it.code + '"]');
+      if (!ban) return;
+      var head = ban.querySelector('.p-box-h');
+      var box = ban.querySelector('.p-box-in');
       if (!pd){
-        box.innerHTML = '<b>검사일 <span class="em">___일</span>부터<br>드시지 마세요</b>' +
-          '<small>위에서 검사·시술 날짜를 선택하세요</small>';
+        head.textContent = '검사일 미정 기준';
+        box.innerHTML = '<span class="p-in-txt"><span class="p-none">아래에서 날짜를 선택하세요</span></span>';
       } else {
-        var st = addDays(pd, -it.days), last = addDays(pd, -it.days - 1);
-        box.innerHTML = '<b><span class="em">' + fmtMD(st, iso) + '</span>부터<br>드시지 마세요</b>' +
-          '<small>마지막 복용: ' + fmtMD(last, iso) + '</small>';
+        var st = addDays(pd, -it.days);
+        head.textContent = '검사일 ' + fmtMD(pd, iso) + ' 기준';
+        box.innerHTML = '<span class="p-in-txt"><span class="em">' + fmtMD(st, iso) + '</span><span class="p-tail">부터 중단</span></span>';
       }
     });
     try {
