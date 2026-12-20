@@ -14,12 +14,9 @@ body{margin:0;font-family:'Pretendard Variable',Pretendard,'Noto Sans KR','Apple
 button,input{font-family:inherit}
 
 /* ================= doctor tablet mode ================= */
-.doc-top{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;padding:10px clamp(12px,2vw,24px);background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid #E3ECF4}
-.doc-top .brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
-.doc-top .doc-logo{height:26px;width:auto;flex:none}
-.doc-top .pill{flex:none;background:#1F4BB4;color:#fff;font-weight:800;font-size:12.5px;border-radius:99px;padding:4px 11px;white-space:nowrap}
-.doc-top h1{margin:0;font-size:clamp(17px,2vw,23px);line-height:1.2;letter-spacing:-.02em;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.doc-top h1 small{font-size:.64em;font-weight:700;color:#3E5A8A;margin-left:6px}
+.doc-top{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(12px,2vw,24px);background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid #E3ECF4}
+.doc-top .brand{display:flex;align-items:center;min-width:0;flex:1 1 auto;overflow:hidden}
+.doc-top .doc-logo{display:block;height:26px;width:auto;max-width:100%;min-width:0;object-fit:contain;object-position:left center}
 #resetAll{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;background:#15324F;color:#fff;font-weight:800;font-size:15px;padding:11px 18px;min-height:46px;cursor:pointer;box-shadow:0 4px 12px rgba(21,50,79,.18);white-space:nowrap}
 #resetAll:hover{background:#1E4368}
 #resetAll:active{transform:scale(.98)}
@@ -28,17 +25,12 @@ button,input{font-family:inherit}
 .doc-side{display:flex;flex-direction:column;gap:12px}
 @media (max-width:900px){.doc-main{grid-template-columns:minmax(0,1fr)}}
 
-.flowbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;font-weight:700;color:#3E5A8A;background:#EAF0FC;border:1px solid #BDCFF3;border-radius:14px;padding:7px 12px;margin-bottom:10px}
-.flowbar b{color:#14357F}
-.flowbar .arr{color:#8FA9CE}
-
 .step{background:#fff;border:1px solid #E3ECF4;border-radius:20px;padding:13px 15px 14px;margin-bottom:11px;box-shadow:0 4px 16px rgba(20,50,79,.05);scroll-margin-top:72px}
 .step.flash,.qr-card.flash,.sel-card.flash{animation:flash .9s ease}
 @keyframes flash{0%{box-shadow:0 0 0 4px #9FBCEC}100%{box-shadow:0 4px 16px rgba(20,50,79,.05)}}
 .step-h{display:flex;align-items:center;gap:9px;margin-bottom:9px;flex-wrap:wrap}
 .step-h .num{width:28px;height:28px;border-radius:50%;background:#15324F;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
 .step-h h2{margin:0;font-size:18px;letter-spacing:-.01em;font-weight:800}
-.step-h .hint{margin-left:auto;font-size:12.5px;color:#6C7E90;font-weight:600}
 
 .pick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
 .field{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:12.5px;font-weight:800;color:#5E7186}
@@ -47,20 +39,20 @@ button,input{font-family:inherit}
 .field select{appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.01em;color:#15324F;padding:10px 34px 10px 13px;border-radius:13px;border:1.5px solid #D6E1EB;background:#FAFCFE;min-height:48px;cursor:pointer;text-overflow:ellipsis}
 .field select:focus{outline:none;border-color:#1F4BB4;box-shadow:0 0 0 3px #D6E3FB;background-color:#fff}
 .field select:disabled{opacity:.55;cursor:not-allowed;background-color:#F3F6F9}
-.pick-info{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:26px;font-size:12.8px;color:#5E7186;font-weight:600;line-height:1.45}
+.pick-info{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.8px;color:#5E7186;font-weight:600;line-height:1.45}
+.pick-info:empty{display:none}
 .pick-info b{color:#15324F}
 .pick-info .pill{font-size:12px;font-weight:800;border-radius:99px;padding:2px 9px;background:#EEF3F8;color:#3D5A75;white-space:nowrap}
 .pick-info .pill.pink{background:#DCE7FA;color:#14357F}
 .pick-info .pill.warn{background:#FFF3D6;color:#7A4B00;border:1px solid #F2D48A}
 .pick-info .pill.rec{background:#FFF8D6;color:#7A5200;border:1px solid #F2D48A}
-.pick-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
-.rule{font-size:12.5px;color:#6C7E90;line-height:1.45}
+.pick-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:10px}
 .btn-add{flex:none;border:0;border-radius:99px;background:#1F4BB4;color:#fff;font:inherit;font-weight:800;font-size:16px;padding:12px 20px;min-height:48px;cursor:pointer;box-shadow:0 4px 12px rgba(230,73,128,.28)}
 .btn-add:hover{background:#0B2D85}
 .btn-add:disabled{background:#C9D6E2;box-shadow:none;cursor:not-allowed}
 
-.date-row{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
-.date-field{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:#5E7186}
+.date-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.date-field{display:inline-flex;align-items:center}
 .date-field input{font:inherit;font-size:18px;font-weight:700;color:#15324F;padding:8px 12px;border-radius:13px;border:1.5px solid #D6E1EB;background:#FAFCFE;min-height:46px}
 .date-field input:focus{outline:none;border-color:#1F4BB4;box-shadow:0 0 0 3px #D6E3FB}
 .quick{display:flex;gap:6px;flex-wrap:wrap}
@@ -76,21 +68,14 @@ button,input{font-family:inherit}
 .qr-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .qr-head h2{margin:0;font-size:17px;font-weight:800;display:flex;align-items:center;gap:7px}
 .qnum{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#15324F;color:#fff;font-size:14px;font-weight:800;align-items:center;justify-content:center;flex:none}
-.live{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#087F5B;background:#EBFBF5;border:1px solid #9ADBC5;border-radius:99px;padding:2px 9px}
-.live i{width:7px;height:7px;border-radius:50%;background:#0B8A63;display:inline-block;animation:pulse 1.6s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 .qr-box{display:flex;align-items:center;justify-content:center;min-height:200px;border-radius:16px;background:#F7FAFD;border:1.5px dashed #D6E1EB;padding:8px}
 .qr-box.has{border-style:solid;border-color:#DCE6F0;background:#fff}
 .qr-empty{text-align:center;color:#6C7E90;font-size:14px;line-height:1.7}
 .qr-empty b{color:#14357F}
 #qrCanvas{width:min(100%,210px);height:auto;display:block;image-rendering:pixelated;border-radius:6px}
-.qr-url{margin-top:7px;font-size:11.5px;color:#5E7186;word-break:break-all;line-height:1.4;min-height:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.btn-preview{width:100%;margin-top:8px;border:0;border-radius:14px;background:#15324F;color:#fff;font:inherit;font-weight:800;font-size:15px;padding:10px;min-height:46px;cursor:pointer}
+.btn-preview{width:100%;margin-top:10px;border:0;border-radius:14px;background:#15324F;color:#fff;font:inherit;font-weight:800;font-size:15px;padding:10px;min-height:46px;cursor:pointer}
 .btn-preview:hover{background:#1E4368}
 .btn-preview:disabled{background:#C9D6E2;cursor:not-allowed}
-.qr-hint{margin:8px 0 0;font-size:11.5px;color:#7A8B9C;line-height:1.45}
-.qr-hint code{font-size:11.5px;background:#F0F4F8;border-radius:5px;padding:1px 5px;color:#324A60}
-
 .sel-card{background:#fff;border:1px solid #E3ECF4;border-radius:20px;padding:11px 13px 12px;box-shadow:0 4px 16px rgba(20,50,79,.05)}
 .sel-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .sel-head h2{margin:0;font-size:17px;font-weight:800}
@@ -212,7 +197,9 @@ body.pat-mode{background:linear-gradient(180deg,#E6F0FE 0%,#F2F8FF 34%,#F8FBFF 1
   .p-box-h{font-size:14px}
   .p-warn li{font-size:17px}
   .step{padding:13px 12px 14px}
-  .doc-top .pill{display:none}
+  .doc-top{gap:8px;padding:9px 12px}
+  .doc-top .doc-logo{height:24px}
+  #resetAll{font-size:14px;padding:10px 14px;min-height:44px}
 }
 </style>
 </head>
@@ -222,18 +209,14 @@ body.pat-mode{background:linear-gradient(180deg,#E6F0FE 0%,#F2F8FF 34%,#F8FBFF 1
 <header class="doc-top">
   <div class="brand">
     <img id="doc-logo" class="doc-logo" alt="가톨릭대학교 서울성모병원">
-    <span class="pill">서울성모병원 심뇌혈관병원</span>
-    <h1>검사·시술 전 중단약물 안내 <small>QR 맞춤 안내문</small></h1>
   </div>
   <button type="button" id="resetAll">다음 환자 (초기화)</button>
 </header>
 
 <main class="doc-main">
   <div class="doc-left">
-    <div class="flowbar"><b>①</b> 계열·약물·용량·중단 기간 <span class="arr">→</span> <b>②</b> 시술일 <span class="arr">→</span> <b>③</b> QR을 환자 스마트폰으로</div>
-
     <section class="step" id="step1" aria-labelledby="h-step1">
-      <div class="step-h"><span class="num">1</span><h2 id="h-step1">약물 · 용량 · 중단 기간 선택</h2><span class="hint" id="step1Hint">계열부터 차례로 선택하세요</span></div>
+      <div class="step-h"><span class="num">1</span><h2 id="h-step1">약물 · 용량 · 중단 기간</h2></div>
       <div class="pick-grid">
         <label class="field" for="catSelect"><span>계열</span><span class="sel-wrap"><select id="catSelect"></select></span></label>
         <label class="field" for="prodSelect"><span>약물 상품명</span><span class="sel-wrap"><select id="prodSelect" disabled></select></span></label>
@@ -242,15 +225,14 @@ body.pat-mode{background:linear-gradient(180deg,#E6F0FE 0%,#F2F8FF 34%,#F8FBFF 1
       </div>
       <div class="pick-info" id="pickInfo" aria-live="polite"></div>
       <div class="pick-foot">
-        <span class="rule">중단 시작일 = 시술일 − N일 · 마지막 복용은 중단 시작일 전날</span>
         <button type="button" id="addDrug" class="btn-add" disabled>＋ 이 약 추가</button>
       </div>
     </section>
 
     <section class="step" id="step2" aria-labelledby="h-step2">
-      <div class="step-h"><span class="num">2</span><h2 id="h-step2">검사·시술일 선택</h2><span class="hint">환자가 날짜를 바꿀 수도 있습니다</span></div>
+      <div class="step-h"><span class="num">2</span><h2 id="h-step2">검사·시술일</h2></div>
       <div class="date-row">
-        <label class="date-field" for="procDate"><span>검사·시술일</span><input type="date" id="procDate"></label>
+        <label class="date-field" for="procDate"><input type="date" id="procDate" aria-label="검사·시술일"></label>
         <div class="quick" id="quickDates"></div>
       </div>
       <div class="date-line" id="dateLine"></div>
@@ -259,14 +241,12 @@ body.pat-mode{background:linear-gradient(180deg,#E6F0FE 0%,#F2F8FF 34%,#F8FBFF 1
 
   <aside class="doc-side">
     <section class="qr-card" id="qrCard" aria-labelledby="h-qr">
-      <div class="qr-head"><h2 id="h-qr"><span class="qnum">3</span>환자용 QR 코드</h2><span class="live"><i></i>실시간</span></div>
+      <div class="qr-head"><h2 id="h-qr"><span class="qnum">3</span>환자용 QR 코드</h2></div>
       <div class="qr-box" id="qrBox">
         <div class="qr-empty" id="qrEmpty">약을 추가하면<br><b>QR 코드가 바로</b><br>생성됩니다</div>
         <canvas id="qrCanvas" hidden aria-label="환자용 QR 코드"></canvas>
       </div>
-      <div class="qr-url" id="qrUrl"></div>
       <button type="button" id="previewBtn" class="btn-preview" disabled>환자 화면 미리보기 ↗</button>
-      <p class="qr-hint">스마트폰 카메라로 찍으면 공개 안내 페이지가 열립니다.<br><code>euna-ju.github.io/drug-guide</code></p>
     </section>
 
     <section class="sel-card" id="selCard" aria-labelledby="h-sel">
@@ -2813,9 +2793,7 @@ function renderPickInfo(){
   var p = D.prodKey ? productOf(D.prodKey) : null;
   var d = D.code != null ? BY_CODE[D.code] : null;
   if (!p){
-    el.innerHTML = D.cat
-      ? '약물 상품명 드롭박스에서 약을 고르세요.'
-      : '계열을 고르면 해당 계열의 약물 상품명이 드롭박스에 표시됩니다.';
+    el.innerHTML = '';
     return;
   }
   var parts = [];
@@ -2875,7 +2853,7 @@ function renderDate(){
   });
   var line = $('dateLine');
   if (!D.date){
-    line.innerHTML = '아직 시술일을 정하지 않았습니다. <b>환자가 QR 화면에서 직접 날짜를 고를 수 있습니다.</b>';
+    line.innerHTML = '아직 시술일을 정하지 않았습니다.';
   } else {
     var html = '검사·시술일: <b>' + fmtFull(D.date) + '</b>';
     if (D.list.length){
@@ -2915,13 +2893,13 @@ function renderList(){
 }
 
 function renderQR(){
-  var canvas = $('qrCanvas'), empty = $('qrEmpty'), box = $('qrBox'), urlEl = $('qrUrl'), btn = $('previewBtn');
+  var canvas = $('qrCanvas'), empty = $('qrEmpty'), box = $('qrBox'), btn = $('previewBtn');
   var url = D.list.length ? buildQR(D.list, D.date) : '';
+  box.setAttribute('data-url', url);
   if (!url){
     canvas.hidden = true;
     empty.hidden = false;
     box.classList.remove('has');
-    urlEl.textContent = '';
     btn.disabled = true;
     return;
   }
@@ -2946,13 +2924,11 @@ function renderQR(){
     canvas.hidden = false;
     empty.hidden = true;
     box.classList.add('has');
-    urlEl.textContent = url;
     btn.disabled = false;
   } catch (err){
     canvas.hidden = true;
     empty.hidden = false;
-    empty.innerHTML = 'QR를 생성하지 못했습니다.<br>아래 주소를 직접 전달해 주세요.';
-    urlEl.textContent = url;
+    empty.innerHTML = 'QR를 생성하지 못했습니다.';
     btn.disabled = true;
   }
 }
@@ -2967,11 +2943,6 @@ function renderAll(){
   renderList();
   renderQR();
   $('addDrug').disabled = D.code == null;
-  var hint = $('step1Hint');
-  if (!D.cat) hint.textContent = '계열부터 차례로 선택하세요';
-  else if (!D.prodKey) hint.textContent = '약물을 선택하세요';
-  else if (D.code == null) hint.textContent = '용량을 선택하세요';
-  else hint.textContent = '중단 일수를 고르고 ＋ 이 약 추가';
 }
 
 function initDoctor(){
