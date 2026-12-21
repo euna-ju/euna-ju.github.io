@@ -214,6 +214,7 @@ body.pat-mode{background:linear-gradient(180deg,#E6F0FE 0%,#F2F8FF 34%,#F8FBFF 1
 #p-saveClose2{background:#EEF3F8;color:#324A60;flex:0 1 110px}
 .p-modal-tip{margin:10px 0 0;font-size:17.5px;line-height:1.5;color:#5E7186;font-weight:600;word-break:keep-all}
 .p-modal-tip b{color:#A61E4D}
+.p-share-note{margin:10px 0 0;font-size:17px;line-height:1.5;color:#A61E4D;font-weight:700;word-break:keep-all;background:#FFF4F6;border:1.5px solid #F3C6D2;border-radius:12px;padding:9px 11px}
 
 @media (max-width:430px){
   .p-pill{font-size:18px;padding:6px 16px}
@@ -328,9 +329,10 @@ body.pat-mode{background:linear-gradient(180deg,#E6F0FE 0%,#F2F8FF 34%,#F8FBFF 1
       <div class="p-modal-img"><img id="p-saveImg" alt="저장용 안내 이미지"></div>
       <div class="p-modal-actions">
         <a id="p-saveDownload" href="#" download="순환기내과_중단약물_안내.png">⬇️ 다시 다운로드</a>
-        <button type="button" id="p-shareBtn" hidden>📤 공유하기</button>
+        <button type="button" id="p-shareBtn">📤 카톡 공유 / 앨범 저장</button>
         <button type="button" id="p-saveClose2">닫기</button>
       </div>
+      <p class="p-share-note" id="p-shareNote" hidden></p>
       <p class="p-modal-tip">안드로이드는 자동으로 <b>다운로드(갤러리)</b>에 저장됩니다. 저장이 안 된 경우 위 <b>⬇️ 다시 다운로드</b>를 누르거나, 이미지를 길게 눌러 저장해 주세요.</p>
     </div>
   </div>
@@ -3068,6 +3070,7 @@ function initDoctor(){
 var LOGO = DATA.logo || '';
 var EMBLEM = DATA.emblem || '';
 var SAVE_FILENAME = '순환기내과_중단약물_안내.png';
+var SHARE_TITLE = '서울성모병원 심뇌혈관병원 약 중단 안내문';
 var P = { items: null, iso: '' };
 var IMG_CACHE = {};
 
@@ -3212,6 +3215,10 @@ function paintGuide(ctx, iso, items, imgs){
     }
     return w;
   }
+  function textW(str, weight, size){
+    font(weight, size);
+    return ctx.measureText(str).width;
+  }
   function partsLine(parts, x, yy, weight, size, align){
     var tot = partsWidth(parts, weight, size);
     var cx = align === 'center' ? x - tot / 2 : x;
@@ -3312,14 +3319,52 @@ function paintGuide(ctx, iso, items, imgs){
   var FOOT_H = 90;
   var gapTop = 8, gapWarn = 8, gapFoot = 6, cardGap = 10, bottomPad = 6;
   var cardPad = 16, innerW = CW - cardPad * 2;
-  var headH = 96, holdsH = 79, padPhotoTop = 6, padPhotoBottom = 6, padCardBottom = 8;
+  var n = items.length;
+  /* 카드 수에 따른 밀도: 1약 = 글씨 최대·사진 컴팩트 / 2약 = 중간 / 3약 이상 = 콤팩트 */
+  var DCFG = [
+    {nsz: 52, isz: 27, hpTop: 12, hpBot: 12, holdsH: 142, labSz: 27, labPadTop: 8, labGap: 4, innerPadBot: 8, redSz: 43},
+    {nsz: 43, isz: 23, hpTop: 10, hpBot: 10, holdsH: 112, labSz: 23, labPadTop: 6, labGap: 3, innerPadBot: 6, redSz: 35},
+    {nsz: 30, isz: 17, hpTop: 8,  hpBot: 8,  holdsH: 88,  labSz: 18, labPadTop: 5, labGap: 3, innerPadBot: 6, redSz: 26}
+  ];
+  var dc = DCFG[n <= 1 ? 0 : (n === 2 ? 1 : 2)];
+  function ingOf(d){ return '(성분명: ' + d.ing + ')'; }
+  function nameW(d, sz){
+    return partsWidth([{t: d.base, weight: '900', size: sz}, {t: ' ' + d.strength, weight: '900', size: sz}], '900', sz);
+  }
+  function headFits(d, a, b, maxW){
+    return nameW(d, a) + Math.max(8, Math.round(a * 0.26)) + textW(ingOf(d), '700', b) <= maxW;
+  }
+  var headMaxW = innerW - 8;
+  /* 약 이름 + (성분명) 한 줄 배치: 넘치면 두 글자를 조금씩 줄여 한 줄에 맞추고,
+     그래도 너무 길면 성분명만 다음 줄로 안전하게 줄바꿈 */
+  var headLayouts = items.map(function(it){
+    var d = it.d, nsz = dc.nsz, isz = dc.isz, wrapped = false, lines = null;
+    if (!headFits(d, nsz, isz, headMaxW)){
+      var f = 1;
+      while (f > 0.73 && !headFits(d, Math.round(dc.nsz * f), Math.round(dc.isz * f), headMaxW)) f -= 0.01;
+      nsz = Math.round(dc.nsz * f); isz = Math.round(dc.isz * f);
+      if (!headFits(d, nsz, isz, headMaxW)){
+        wrapped = true;
+        while (nsz > Math.round(dc.nsz * 0.78) && nameW(d, nsz) > headMaxW) nsz -= 1;
+        isz = Math.round(dc.isz * 0.85);
+        lines = wrap(ingOf(d), headMaxW, '700', isz);
+      }
+    }
+    var lh = Math.round(isz * 1.30);
+    var h = dc.hpTop + Math.round(nsz * 1.16) + dc.hpBot;
+    if (wrapped) h = dc.hpTop + Math.round(nsz * 1.16) + 2 + lines.length * lh + dc.hpBot;
+    return {nsz: nsz, isz: isz, gap: Math.max(8, Math.round(nsz * 0.26)), wrapped: wrapped, lines: lines, lh: lh, h: h};
+  });
+  var headH = 0;
+  headLayouts.forEach(function(h){ if (h.h > headH) headH = h.h; });
+  var holdsH = dc.holdsH, padPhotoTop = 6, padPhotoBottom = 6, padCardBottom = 8;
   var ASPECT = 426 / 780;
-  var photoNaturalH = Math.round(innerW * ASPECT);
+  /* 1약은 사진 영역을 더 컴팩트하게(글씨·중단정보에 세로 여유를 양보) — 사진 비율은 유지한 채 밴드 안에 맞춤 */
+  var photoNaturalH = (n === 1) ? Math.round(innerW * 0.46) : Math.round(innerW * ASPECT);
   var chromeH = headH + padPhotoTop + padPhotoBottom + holdsH + padCardBottom;
   var maxCardH = chromeH + photoNaturalH + 4;
   var MIN_CARD_H = 440;
   var avail = TARGET_H - headerBottom - gapTop - warnH - gapWarn - gapFoot - FOOT_H - bottomPad;
-  var n = items.length;
   var cardH;
   if (n <= 0) cardH = 0;
   else if (n === 1){
@@ -3339,9 +3384,10 @@ function paintGuide(ctx, iso, items, imgs){
   var totalH = Math.max(TARGET_H, warnY + warnH + gapFoot + FOOT_H + bottomPad);
 
   /* ---- 4) drug cards ---- */
-  var lastBandH = 0;
+  var lastBandH = 0, lastHead = null, lastRedSz = dc.redSz;
   items.forEach(function(it, idx){
     var d = it.d, days = it.days;
+    var hl = headLayouts[idx];
     var isB = idx % 2 === 0;
     var ACC = isB ? '#1F4BB4' : '#5A3FB8';
     var ACCD = isB ? '#14357F' : '#3F2A8A';
@@ -3358,16 +3404,16 @@ function paintGuide(ctx, iso, items, imgs){
     ctx.fillStyle = LINE; ctx.fillRect(cardX, cy + headH - 2.5, cardW, 2.5);
     ctx.lineWidth = 2.5; ctx.strokeStyle = LINE; cRRect(ctx, cardX, cy, cardW, cardH, 30); ctx.stroke();
 
-    /* big drug name + ingredient line */
+    /* big drug name + (성분명) on the same line */
     var nameX = cardX + cardPad + 2;
-    var nsz = 43;
-    var nmW = partsWidth([{t: d.base, weight: '900', size: nsz}, {t: ' ' + d.strength, weight: '900', size: nsz}], '900', nsz);
-    while (nsz > 28 && nmW > innerW - 8){
-      nsz -= 1;
-      nmW = partsWidth([{t: d.base, weight: '900', size: nsz}, {t: ' ' + d.strength, weight: '900', size: nsz}], '900', nsz);
+    var nameY = cy + dc.hpTop;
+    var nmW = partsLine([{t: d.base, c: INK}, {t: ' ' + d.strength, c: ACC}], nameX, nameY, '900', hl.nsz, 'left');
+    if (!hl.wrapped){
+      text(ingOf(d), nameX + nmW + hl.gap, nameY + Math.round((hl.nsz - hl.isz) * 0.78), '700', hl.isz, '#44586C');
+    } else {
+      linesBlock(hl.lines, nameX, nameY + Math.round(hl.nsz * 1.16) + 2, '700', hl.isz, '#44586C', hl.lh);
     }
-    partsLine([{t: d.base, c: INK}, {t: ' ' + d.strength, c: ACC}], nameX, cy + 10, '900', nsz, 'left');
-    text('(성분명: ' + d.ing + ')', nameX, cy + 10 + Math.round(nsz * 1.16) + 2, '700', 23, '#44586C');
+    lastHead = {nsz: hl.nsz, isz: hl.isz, wrapped: hl.wrapped};
 
     /* wide photo band */
     var bandX = cardX + cardPad, bandW = innerW;
@@ -3382,30 +3428,49 @@ function paintGuide(ctx, iso, items, imgs){
     var holdsY = cy + cardH - padCardBottom - holdsH;
     var hGap = 12;
     var boxW = Math.floor((innerW - hGap) / 2);
+    var labH = Math.round(dc.labSz * 1.25);
+    var innerTop = holdsY + dc.labPadTop + labH + dc.labGap;
+    var innerH = holdsH - dc.labPadTop - labH - dc.labGap - dc.innerPadBot;
     function holdBox(bx, header){
       ctx.fillStyle = TINT; cRRect(ctx, bx, holdsY, boxW, holdsH, 18); ctx.fill();
       ctx.lineWidth = 2.2; ctx.strokeStyle = LINE; cRRect(ctx, bx, holdsY, boxW, holdsH, 18); ctx.stroke();
-      text(header, bx + boxW / 2, holdsY + 6, '800', 21, ACCD, 'center');
-      var ix = bx + 6, iy = holdsY + 29, iw = boxW - 12, ih = holdsH - 29 - 6;
+      var lsz = dc.labSz;
+      while (lsz > 14 && textW(header, '800', lsz) > boxW - 14) lsz -= 1;
+      text(header, bx + boxW / 2, holdsY + dc.labPadTop + Math.round((labH - lsz * 1.2) / 2), '800', lsz, ACCD, 'center');
+      var ix = bx + 6, iy = innerTop, iw = boxW - 12, ih = innerH;
       ctx.fillStyle = '#FFFFFF'; cRRect(ctx, ix, iy, iw, ih, 12); ctx.fill();
       return {cx: ix + iw / 2, cy: iy + ih / 2, iw: iw, ih: ih};
     }
+    function fitRed(parts, maxW){
+      var sz = dc.redSz;
+      while (sz > 16 && partsWidth(parts, '900', sz) > maxW) sz -= 1;
+      return sz;
+    }
     var B1 = holdBox(bandX, '검사·시술일 기준');
-    partsLine([
+    var p1 = [
       {t: days + '일 전', c: STOP_RED, weight: '900'},
       {t: ' 중단', c: STOP_RED, weight: '900'}
-    ], B1.cx, B1.cy - 16, '800', 30, 'center');
+    ];
+    var r1 = fitRed(p1, B1.iw - 12);
+    lastRedSz = r1;
+    partsLine(p1, B1.cx, B1.cy - Math.round(r1 * 0.56), '900', r1, 'center');
 
     if (pd){
       var st = addDays(pd, -days);
       var B2 = holdBox(bandX + boxW + hGap, '검사일 ' + fmtMD(pd, iso) + ' 기준');
-      partsLine([
+      var p2 = [
         {t: fmtMD(st, iso), c: STOP_RED, weight: '900'},
         {t: '부터 중단', c: STOP_RED, weight: '900'}
-      ], B2.cx, B2.cy - 16, '800', 30, 'center');
+      ];
+      var r2 = fitRed(p2, B2.iw - 12);
+      if (r2 < lastRedSz) lastRedSz = r2;
+      partsLine(p2, B2.cx, B2.cy - Math.round(r2 * 0.56), '900', r2, 'center');
     } else {
       var B2n = holdBox(bandX + boxW + hGap, '검사일 미정 기준');
-      text('아래에서 날짜를 선택하세요', B2n.cx, B2n.cy - 13, '800', 23, MUTED, 'center');
+      var noneTxt = '아래에서 날짜를 선택하세요';
+      var nsz2 = Math.round(dc.redSz * 0.62);
+      while (nsz2 > 14 && textW(noneTxt, '800', nsz2) > B2n.iw - 12) nsz2 -= 1;
+      text(noneTxt, B2n.cx, B2n.cy - Math.round(nsz2 * 0.56), '800', nsz2, MUTED, 'center');
     }
   });
 
@@ -3455,6 +3520,9 @@ function paintGuide(ctx, iso, items, imgs){
     window.__GUIDE_LAYOUT__ = {
       w: W, h: totalH, targetH: TARGET_H, cardCount: n, cardH: cardH, cardW: CW,
       headH: headH, bandH: lastBandH, photoNaturalH: photoNaturalH,
+      nameSize: lastHead ? lastHead.nsz : 0, ingSize: lastHead ? lastHead.isz : 0,
+      nameInline: lastHead ? !lastHead.wrapped : false,
+      holdsH: holdsH, holdLabelSize: dc.labSz, holdRedSize: lastRedSz,
       noticeFont: nf, noticeOneLine: partsWidth(noticeParts, '700', nf) <= CW - 44,
       warnH: warnH, warnItems: warnBullets, footerTop: footTop, footerEmblem: !!ew, footerName: footName,
       stopRed: STOP_RED, fontFamily: FONT, brandFontFamily: FONT_BRAND,
@@ -3617,6 +3685,9 @@ function initPatient(parsed){
   /* ---------- save the guide as a photo (PNG) ---------- */
   var saveBtn = $('p-save');
   var saveModal = $('p-saveModal');
+  var shareBtn = $('p-shareBtn');
+  var shareNote = $('p-shareNote');
+  var curShareFile = null;
   function closeSaveModal(){
     saveModal.hidden = true;
     document.body.style.overflow = '';
@@ -3627,6 +3698,81 @@ function initPatient(parsed){
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && !saveModal.hidden) closeSaveModal();
   });
+  function guideFileFromBlob(blob){
+    try {
+      if (!blob || typeof File === 'undefined') return null;
+      return new File([blob], SAVE_FILENAME, {type: 'image/png'});
+    } catch (e) { return null; }
+  }
+  function canShareGuide(file){
+    try { return !!(file && navigator.share && navigator.canShare && navigator.canShare({files: [file]})); }
+    catch (e) { return false; }
+  }
+  function showShareNote(msg){
+    if (!shareNote) return;
+    shareNote.textContent = msg;
+    shareNote.hidden = false;
+  }
+  function downloadGuidePng(dataUrl, blob){
+    /* immediate download (Android gallery / Downloads, desktop) */
+    try {
+      var dlUrl = dataUrl;
+      if (blob && window.URL && URL.createObjectURL){
+        try { dlUrl = URL.createObjectURL(blob); } catch (e0) { dlUrl = dataUrl; }
+      }
+      var a = document.createElement('a');
+      a.href = dlUrl;
+      a.download = SAVE_FILENAME;
+      a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ if (a.parentNode) a.parentNode.removeChild(a); }, 800);
+      if (dlUrl !== dataUrl){
+        setTimeout(function(){ try { URL.revokeObjectURL(dlUrl); } catch (e1) {} }, 60000);
+      }
+    } catch (e) {}
+  }
+  function showSaveModal(dataUrl, blob){
+    curShareFile = guideFileFromBlob(blob);
+    $('p-saveImg').src = dataUrl;
+    var dl = $('p-saveDownload');
+    dl.href = dataUrl;
+    dl.download = SAVE_FILENAME;
+    if (shareNote) shareNote.hidden = true;
+    if (shareBtn) shareBtn.disabled = false;
+    saveModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('p-saveClose').focus();
+  }
+  /* 모달 안의 '📤 카톡 공유 / 앨범 저장' 버튼: 지원 기기면 공유 시트, 아니면 안내 문구 */
+  if (shareBtn) shareBtn.addEventListener('click', function(){
+    if (!canShareGuide(curShareFile)){
+      showShareNote('이 브라우저에서는 공유 창을 열 수 없어요. 위 이미지를 길게 눌러 사진 앱에 저장하거나, ⬇️ 다시 다운로드를 누른 뒤 카카오톡으로 보내 주세요.');
+      return;
+    }
+    if (shareBtn.disabled) return;
+    shareBtn.disabled = true;
+    try {
+      var sp = navigator.share({ files: [curShareFile], title: SHARE_TITLE });
+      if (sp && typeof sp.then === 'function'){
+        sp.then(function(){
+          if (shareNote) shareNote.hidden = true;
+          shareBtn.disabled = false;
+        }).catch(function(err){
+          shareBtn.disabled = false;
+          if (!(err && err.name === 'AbortError')){
+            showShareNote('공유 창을 열지 못했어요. 위 이미지를 길게 눌러 저장하거나 ⬇️ 다시 다운로드를 눌러 주세요.');
+          }
+        });
+      } else {
+        shareBtn.disabled = false;
+      }
+    } catch (e){
+      shareBtn.disabled = false;
+      showShareNote('공유 창을 열지 못했어요. 위 이미지를 길게 눌러 저장하거나 ⬇️ 다시 다운로드를 눌러 주세요.');
+    }
+  });
   saveBtn.addEventListener('click', function(){
     if (saveBtn.disabled || !items.length) return;
     var orig = saveBtn.textContent;
@@ -3635,48 +3781,38 @@ function initPatient(parsed){
     buildGuideCanvas(pdate, items).then(function(cv){
       var dataUrl = cv.toDataURL('image/png');
       var blob = dataUrlToBlob(dataUrl);
-      /* 1) immediate download (Android gallery / Downloads) */
-      try {
-        var dlUrl = dataUrl;
-        if (blob && window.URL && URL.createObjectURL){
-          try { dlUrl = URL.createObjectURL(blob); } catch (e0) { dlUrl = dataUrl; }
-        }
-        var a = document.createElement('a');
-        a.href = dlUrl;
-        a.download = SAVE_FILENAME;
-        a.rel = 'noopener';
-        a.style.display = 'none';
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(function(){ if (a.parentNode) a.parentNode.removeChild(a); }, 800);
-        if (dlUrl !== dataUrl){
-          setTimeout(function(){ try { URL.revokeObjectURL(dlUrl); } catch (e1) {} }, 60000);
-        }
-      } catch (e) {}
-      /* 2) preview modal + download link + share fallback (iOS) */
-      $('p-saveImg').src = dataUrl;
-      var dl = $('p-saveDownload');
-      dl.href = dataUrl;
-      dl.download = SAVE_FILENAME;
-      var shareBtn = $('p-shareBtn');
-      shareBtn.hidden = true;
-      shareBtn.onclick = null;
-      try {
-        if (blob && navigator.share){
-          var file = new File([blob], SAVE_FILENAME, {type: 'image/png'});
-          if (navigator.canShare && navigator.canShare({files: [file]})){
-            shareBtn.hidden = false;
-            shareBtn.onclick = function(){
-              navigator.share({ files: [file], title: '검사·시술 전 복용 중단 안내', text: '담당 의료진이 정한 중단 기간 안내입니다.' }).catch(function(){});
-            };
+      var file = guideFileFromBlob(blob);
+      var done = function(){ saveBtn.disabled = false; saveBtn.textContent = orig; };
+      /* 1) 공유 지원 기기(iOS Safari / Android Chrome): 시스템 공유 시트를 먼저 연다
+            — 여기서 '사진 앱에 저장(앨범)'과 '카카오톡 공유'를 모두 바로 할 수 있다. */
+      if (canShareGuide(file)){
+        try {
+          var sp = navigator.share({ files: [file], title: SHARE_TITLE });
+          if (sp && typeof sp.then === 'function'){
+            sp.then(function(){
+              /* 공유·앨범 저장 완료: 다운로드나 모달 없이 조용히 마무리 */
+              done();
+            }).catch(function(err){
+              done();
+              showSaveModal(dataUrl, blob);
+              if (err && err.name === 'AbortError'){
+                /* 사용자가 공유 시트를 취소: 다운로드·오류 토스트 없이 조용히 미리보기 모달만 */
+              } else {
+                /* 그 밖의 공유 실패: 다운로드로 대신 저장하고 안내 */
+                downloadGuidePng(dataUrl, blob);
+                showShareNote('공유 창을 열지 못해 파일로 대신 저장했어요. 위 이미지를 길게 눌러 저장하거나 ⬇️ 다시 다운로드를 눌러 주세요.');
+              }
+            });
+            return;
           }
-        }
-      } catch (e) {}
-      saveModal.hidden = false;
-      document.body.style.overflow = 'hidden';
-      $('p-saveClose').focus();
-      saveBtn.disabled = false;
-      saveBtn.textContent = orig;
+          done();
+          return;
+        } catch (e) { /* 공유 호출 실패 → 아래 다운로드+모달 폴백 */ }
+      }
+      /* 2) 미지원/인앱 브라우저: 기존처럼 PNG 다운로드 + 미리보기 모달(길게 눌러 저장 안내) */
+      downloadGuidePng(dataUrl, blob);
+      showSaveModal(dataUrl, blob);
+      done();
     }).catch(function(){
       saveBtn.disabled = false;
       saveBtn.textContent = orig;
